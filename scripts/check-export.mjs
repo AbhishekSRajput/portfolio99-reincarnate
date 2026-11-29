@@ -23,7 +23,7 @@ const productHosts = {
     sitemap: ["", "pricing", "privacy", "support", "notices", "terms", "refunds"],
   },
 };
-// Reachable, canonical, and deliberately noindex: Dodo's return page, and the
+// Reachable, canonical, and deliberately noindex: the checkout return page, and the
 // pages the browser opens when either extension is uninstalled.
 const noindexPages = new Set(["/products/youscroll/thanks/", "/products/pixelghost/uninstall/", "/products/youscroll/uninstall/"]);
 const firstPartyHosts = new Set([
