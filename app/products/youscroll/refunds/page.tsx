@@ -71,7 +71,7 @@ export default function RefundsPage() {
 
             <DocSection id="refund-window" index={n("refund-window")} title={title("refund-window")}>
               <p>If Pro isn’t right for you, you can get a full refund of any payment for the host plan — the first payment or a renewal — by asking within 14 days of that payment. You don’t need to give a reason.</p>
-              <p>A refund ends the Pro time that payment bought and cancels the subscription, so you aren’t charged again. After 14 days, payments are not refunded, including for a partly used period, except for billing mistakes or where the law requires it.</p>
+              <p>A full refund ends the Pro time that payment paid for. Refunding your most recent payment also cancels the subscription, so you aren’t charged again. After 14 days, payments are not refunded, including for a partly used period, except for billing mistakes or where the law or Paddle’s buyer terms require it. We may refuse a refund where there is evidence of fraud or repeated refund abuse.</p>
             </DocSection>
 
             <DocSection id="asking-for-a-refund" index={n("asking-for-a-refund")} title={title("asking-for-a-refund")}>
@@ -80,7 +80,7 @@ export default function RefundsPage() {
 
             <DocSection id="service-interruptions" index={n("service-interruptions")} title={title("service-interruptions")}>
               <p>YouScroll works on websites and video players we don’t control: YouTube, Netflix, Prime Video, JioHotstar and Crunchyroll. When one of them changes its site, player or security protocols, features such as playback synchronization, chat, voice or screen overlays can stop working on that service until we release a compatibility update.</p>
-              <p>Within 14 days of a payment you can still get a full refund, as described above. After that, a temporary disruption like this is not a billing mistake and does not qualify for a full or partial refund, including for the time it lasts, except where the law requires it. You can cancel at any time, as described below. The <ProductLink href="/products/youscroll/terms/#third-party-platforms">terms of service</ProductLink> explain this in full.</p>
+              <p>Within 14 days of a payment you can still get a full refund, as described above. After that, a temporary disruption like this is not a billing mistake and does not qualify for a full or partial refund, including for the time it lasts, except where the law or Paddle’s buyer terms require it. You can cancel at any time, as described below. The <ProductLink href="/products/youscroll/terms/#third-party-platforms">terms of service</ProductLink> explain this in full.</p>
             </DocSection>
 
             <DocSection id="cancelling" index={n("cancelling")} title={title("cancelling")}>
@@ -92,7 +92,7 @@ export default function RefundsPage() {
             </DocSection>
 
             <DocSection id="your-rights" index={n("your-rights")} title={title("your-rights")}>
-              <p>Nothing in this policy limits rights you have under the consumer law where you live.</p>
+              <p>Nothing in this policy limits rights you have under the consumer law where you live or under <a href="https://www.paddle.com/legal/buyer-terms" target="_blank" rel="noreferrer">Paddle’s buyer terms</a>.</p>
               <p>
                 See also the <ProductLink href="/products/youscroll/terms/">terms of service</ProductLink> and{" "}
                 <ProductLink href="/products/youscroll/pricing/">pricing</ProductLink>.

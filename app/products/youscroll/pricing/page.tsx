@@ -62,7 +62,7 @@ const faqs = [
   },
   {
     question: "What if a streaming site update breaks a feature?",
-    answer: "YouTube, Netflix, Prime Video, JioHotstar and Crunchyroll change their sites and players without notice. That can stop features such as sync, chat, voice or overlays on that service until we release a compatibility update. Outside the 14-day refund window, temporary disruptions like this don’t qualify for a refund, except where the law requires it. The terms of service and refund policy explain this.",
+    answer: "YouTube, Netflix, Prime Video, JioHotstar and Crunchyroll change their sites and players without notice. That can stop features such as sync, chat, voice or overlays on that service until we release a compatibility update. Outside the 14-day refund window, temporary disruptions like this don’t qualify for a refund, except where the law or Paddle’s buyer terms require it. The terms of service and refund policy explain this.",
   },
   {
     question: "Who handles payments?",
