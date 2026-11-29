@@ -61,6 +61,10 @@ const faqs = [
     answer: "Yes. Manage billing inside YouScroll opens Dodo’s customer portal. Cancellation stops future renewals, and paid access continues until the end of your paid period. See the refund policy for refunds and billing mistakes.",
   },
   {
+    question: "What if a streaming site update breaks a feature?",
+    answer: "YouTube, Netflix, Prime Video, JioHotstar and Crunchyroll change their sites and players without notice. That can stop features such as sync, chat, voice or overlays on that service until we release a compatibility update. Temporary disruptions like this don’t qualify for a refund, except where the law requires it. The terms of service and refund policy explain this.",
+  },
+  {
     question: "Does YouScroll include my streaming subscriptions?",
     answer: "No. Each person plays the video through their own access to the service. YouScroll synchronizes playback and adds the shared room. Available titles and playback can vary by service and region.",
   },

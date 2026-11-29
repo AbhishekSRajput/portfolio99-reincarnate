@@ -18,6 +18,7 @@ export const metadata: Metadata = productMetadata(
 const sections = [
   { id: "try-first", label: "Try first, pay later" },
   { id: "no-refunds", label: "No refunds" },
+  { id: "service-interruptions", label: "Service interruptions" },
   { id: "cancelling", label: "Cancelling" },
   { id: "billing-mistakes", label: "Billing mistakes" },
   { id: "your-rights", label: "Your rights" },
@@ -41,7 +42,7 @@ export default function RefundsPage() {
           <dl className="pp-meta">
             <div>
               <dt>Last updated</dt>
-              <dd>8 November 2026</dd>
+              <dd>18 November 2026</dd>
             </div>
             <div>
               <dt>Applies to</dt>
@@ -69,6 +70,11 @@ export default function RefundsPage() {
 
             <DocSection id="no-refunds" index={n("no-refunds")} title={title("no-refunds")}>
               <p>Because you can choose to try Pro before you pay, payments for the host plan are not refunded — neither the first payment nor any renewal, and not for a partly used period — except for billing mistakes or where the law requires it.</p>
+            </DocSection>
+
+            <DocSection id="service-interruptions" index={n("service-interruptions")} title={title("service-interruptions")}>
+              <p>YouScroll works on websites and video players we don’t control: YouTube, Netflix, Prime Video, JioHotstar and Crunchyroll. When one of them changes its site, player or security protocols, features such as playback synchronization, chat, voice or screen overlays can stop working on that service until we release a compatibility update.</p>
+              <p>A temporary disruption like this is not a billing mistake and does not qualify for a full or partial refund, including for the time it lasts, except where the law requires it. You can cancel at any time, as described below. The <ProductLink href="/products/youscroll/terms/#third-party-platforms">terms of service</ProductLink> explain this in full.</p>
             </DocSection>
 
             <DocSection id="cancelling" index={n("cancelling")} title={title("cancelling")}>
