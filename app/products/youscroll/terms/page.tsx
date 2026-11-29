@@ -6,7 +6,7 @@ import { ProductLink } from "@/components/product-link";
 import { DocIntro, DocSection, ProductBar, Toc } from "@/components/product-ui";
 
 // The owner's terms for YouScroll and its host plan. Behaviour described here
-// must match the extension and its backend (trial, hosting, Dodo checkout).
+// must match the extension and its backend (trial, hosting, Paddle checkout).
 // The extension asks people to agree before they use Social, and asks again
 // when TERMS_VERSION in youscroll/src/lib/socialTerms.ts changes: change that
 // version together with "Last updated" whenever a change here is material.
@@ -14,7 +14,7 @@ export const metadata: Metadata = productMetadata(
   "youscroll",
   "terms",
   "YouScroll terms of service",
-  "The terms for using YouScroll, its watch parties and the paid host plan sold through Dodo Payments.",
+  "The terms for using YouScroll, its watch parties and the paid host plan, sold through Paddle.com as merchant of record.",
 );
 
 const sections = [
@@ -57,7 +57,7 @@ export default function TermsPage() {
           <dl className="pp-meta">
             <div>
               <dt>Last updated</dt>
-              <dd>18 November 2026</dd>
+              <dd>29 November 2026</dd>
             </div>
             <div>
               <dt>Applies to</dt>
@@ -78,7 +78,7 @@ export default function TermsPage() {
           <Toc label="On this page" items={sections} />
           <article className="pp-prose" aria-labelledby="terms-title">
             <DocSection id="about-these-terms" index={n("about-these-terms")} title={title("about-these-terms")} className="pp-summary">
-              <p>YouScroll is a browser extension made by {profile.displayName} (“we”, “us”). These terms are an agreement between you and us. They apply when you install or use YouScroll, sign in to its watch parties, or buy its host plan.</p>
+              <p>YouScroll is a browser extension made by {profile.legalName}, an individual in India trading as {profile.displayName} (“we”, “us”). These terms are an agreement between you and us. They apply when you install or use YouScroll, sign in to its watch parties, or buy its host plan.</p>
               <p>The first time you open <strong>Social</strong>, the extension asks you to agree to these terms and the privacy policy, and Social stays closed until you choose <strong>Agree and continue</strong>. By agreeing, or by otherwise using YouScroll, you accept these terms. If you don’t agree, don’t use Social.</p>
               <p>How YouScroll handles data is explained in the <ProductLink href="/products/youscroll/privacy/">privacy policy</ProductLink>, which is part of these terms.</p>
             </DocSection>
@@ -124,18 +124,18 @@ export default function TermsPage() {
                 <li>suspend or close your account and block new ones;</li>
                 <li>keep records we need for this, and report illegal activity to the authorities where the law requires or allows it.</li>
               </ul>
-              <p>If we limit, suspend or close an account because its owner broke these terms, payments already made are not refunded, except where the law requires it. We don’t have to keep any feature, room or account available to someone who breaks these terms.</p>
+              <p>If we limit, suspend or close an account because its owner broke these terms, payments already made are refunded only as the refund policy or the law requires. We don’t have to keep any feature, room or account available to someone who breaks these terms.</p>
             </DocSection>
 
             <DocSection id="trial-and-paid-plans" index={n("trial-and-paid-plans")} title={title("trial-and-paid-plans")}>
               <p>In configured Live Social builds, Free accounts can host rooms for four people including the owner on YouTube, Netflix, Prime Video, JioHotstar and Crunchyroll. An active Pro trial or paid plan currently lets the owner host eight people on those same services and offer voice. Free accounts can join those rooms. Everyone signs in to host or join and needs their own access to the video service and title. Solo Play is free on every supported service and needs no sign-in. The optional 40-day Pro trial starts only when you choose <strong>Start trial</strong>; signing in, joining or hosting on Free does not start it. A used trial cannot be restarted by deleting and recreating the account. What Pro includes can change, as described in Changes to the service and to Pro.</p>
               <p>{youScrollMarketing.release.notice}</p>
-              <p>You are not charged during the trial. When purchasing becomes available, Pro is a subscription billed monthly or yearly at the price shown at checkout. If you choose Upgrade while your trial is running, your card is saved and first charged when the trial ends. The plan renews automatically at the end of each period until you cancel. Cancel at any time with <strong>Manage billing</strong>; cancel before the trial ends and you are never charged, and after that you keep Pro until the end of the period you have paid for and are not charged again.</p>
-              <p>Payments are processed by Dodo Payments, which sells the plan as merchant of record. Dodo’s own buyer terms apply to the purchase, and Dodo collects any sales tax or VAT. If we change the price, we will tell you before your next renewal at the new price, so you can cancel first.</p>
+              <p>You are not charged during the trial. When purchasing becomes available, Pro is a subscription that costs {`US$${youScrollMarketing.prices.monthly}`} a month or {`US$${youScrollMarketing.prices.yearly}`} a year, plus any sales tax or VAT that applies where you live. Checkout shows the full amount before you pay. If you choose Upgrade while your trial is running, your card is saved and first charged when the trial ends. The plan renews automatically at the end of each period until you cancel. Cancel at any time with <strong>Manage billing</strong>; cancel before the trial ends and you are never charged, and after that you keep Pro until the end of the period you have paid for and are not charged again.</p>
+              <p>Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders: it sells you the plan, processes your payment, collects any sales tax or VAT, and handles billing questions and returns. <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noreferrer">Paddle’s buyer terms</a> also apply to the purchase. If we change the price, we will tell you before your next renewal at the new price, so you can cancel first.</p>
             </DocSection>
 
             <DocSection id="refunds" index={n("refunds")} title={title("refunds")}>
-              <p>Because the optional 40-day trial lets you try Pro before you pay, payments are not refunded, except for billing mistakes or where the law requires it. The <ProductLink href="/products/youscroll/refunds/">refund policy</ProductLink> has the details.</p>
+              <p>If Pro isn’t right for you, you can get a full refund of any payment, the first one or a renewal, by asking within 14 days of that payment. Paddle issues the refund to the payment method you used. The <ProductLink href="/products/youscroll/refunds/">refund policy</ProductLink> has the details.</p>
             </DocSection>
 
             <DocSection id="changes-to-the-service" index={n("changes-to-the-service")} title={title("changes-to-the-service")}>
@@ -144,12 +144,12 @@ export default function TermsPage() {
             </DocSection>
 
             <DocSection id="third-party-services" index={n("third-party-services")} title={title("third-party-services")}>
-              <p>YouScroll works alongside services we don’t run: the video services, Google sign-in, the browser, Cloudflare for voice, and Dodo Payments. Your use of each is governed by its own terms and policies, and we are not responsible for their content, availability, decisions or actions. That includes a video service limiting, suspending or closing your account there, or refusing to play a title, for any reason, including your use of a browser extension.</p>
+              <p>YouScroll works alongside services we don’t run: the video services, Google sign-in, the browser, Cloudflare for voice, and Paddle.com for payments. Your use of each is governed by its own terms and policies, and we are not responsible for their content, availability, decisions or actions. That includes a video service limiting, suspending or closing your account there, or refusing to play a title, for any reason, including your use of a browser extension.</p>
             </DocSection>
 
             <DocSection id="third-party-platforms" index={n("third-party-platforms")} title={title("third-party-platforms")}>
               <p>YouScroll depends on third-party websites and streaming platforms, including YouTube, Netflix, Prime Video, JioHotstar and Crunchyroll, that we do not own or control. These platforms frequently update their websites, video players and security protocols without notice, which may temporarily disrupt or disable YouScroll features such as playback synchronization, chat, voice or screen overlays. We do not guarantee uninterrupted compatibility with any third-party platform.</p>
-              <p>Temporary feature disruptions caused by third-party updates are a normal risk of browser extensions and do not constitute a breach of these terms or qualify for full or partial refunds while we work on a compatibility update, except where the law requires it. The <ProductLink href="/products/youscroll/refunds/#service-interruptions">refund policy</ProductLink> says the same.</p>
+              <p>Temporary feature disruptions caused by third-party updates are a normal risk of browser extensions and do not constitute a breach of these terms. Outside the 14-day refund window, they do not qualify for full or partial refunds while we work on a compatibility update, except where the law requires it. The <ProductLink href="/products/youscroll/refunds/#service-interruptions">refund policy</ProductLink> says the same.</p>
             </DocSection>
 
             <DocSection id="disclaimers" index={n("disclaimers")} title={title("disclaimers")}>
@@ -157,7 +157,7 @@ export default function TermsPage() {
             </DocSection>
 
             <DocSection id="liability" index={n("liability")} title={title("liability")}>
-              <p>To the extent the law allows, we and {profile.displayName} personally are not liable to you for:</p>
+              <p>To the extent the law allows, we and {profile.legalName} personally are not liable to you for:</p>
               <ul>
                 <li>any indirect, incidental, special, consequential, exemplary or punitive loss or damage;</li>
                 <li>any loss of profit, revenue, business, goodwill, data or content, or the cost of a replacement service;</li>
@@ -170,7 +170,7 @@ export default function TermsPage() {
             </DocSection>
 
             <DocSection id="indemnity" index={n("indemnity")} title={title("indemnity")}>
-              <p>To the extent the law allows, you agree to defend, compensate and hold harmless us and {profile.displayName} against any claim, loss, liability, damage or cost, including reasonable legal fees, that arises from what you share or do in YouScroll, from your breach of these terms, or from your breach of the law or of anyone else’s rights.</p>
+              <p>To the extent the law allows, you agree to defend, compensate and hold harmless us and {profile.legalName} against any claim, loss, liability, damage or cost, including reasonable legal fees, that arises from what you share or do in YouScroll, from your breach of these terms, or from your breach of the law or of anyone else’s rights.</p>
             </DocSection>
 
             <DocSection id="ending" index={n("ending")} title={title("ending")}>

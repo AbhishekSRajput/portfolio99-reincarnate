@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 import { productHref } from "@/lib/site-urls";
 import "./thanks.css";
 
-// Dodo Payments returns buyers here after checkout and appends the
-// subscription status and the buyer's email to the address. This page is
-// static and never reads its query string; it is not indexed or listed.
+// The payment provider (Paddle.com) can return buyers here after checkout.
+// This page is static and never reads its query string; it is not indexed or
+// listed.
 export const metadata: Metadata = pageMetadata({
   title: "Thank you — YouScroll",
   description: "Thank you for supporting YouScroll. Return to the extension to check your plan and keep the good times going.",

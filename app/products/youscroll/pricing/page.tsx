@@ -11,7 +11,7 @@ const { release, prices, capacity, trialDays } = marketing;
 export const metadata: Metadata = productMetadata(
   "youscroll", "pricing", "Free & Pro plans — YouScroll",
   release.socialAvailable
-    ? `Host up to ${capacity.free} people on all ${marketing.platforms.length} supported services for free. Try ${trialDays} days of Pro for rooms of ${capacity.pro} and voice. ${release.paidAvailable ? `Pro: $${prices.monthly}/month or $${prices.yearly}/year.` : "Paid plans are not on sale yet."}`
+    ? `Host up to ${capacity.free} people on all ${marketing.platforms.length} supported services for free. Try ${trialDays} days of Pro for rooms of ${capacity.pro} and voice. ${release.paidAvailable ? `Pro: $${prices.monthly}/month or $${prices.yearly}/year.` : `Pro will cost $${prices.monthly}/month or $${prices.yearly}/year when paid plans launch.`}`
     : `YouScroll's YouTube tools are free. Explore the coming Free and Pro watch-party plans, with an optional ${trialDays}-day Pro trial.`,
 );
 
@@ -49,20 +49,24 @@ const faqs = [
   {
     question: "How do I upgrade?",
     answer: release.paidAvailable
-      ? "Open the YouScroll popup or the Social panel’s You tab and choose an available monthly or yearly upgrade. YouScroll opens your account’s Dodo Payments checkout. Review the amount and billing schedule there before confirming."
-      : "Paid subscriptions are coming soon. When available, choose Upgrade inside the YouScroll popup or the Social panel’s You tab. YouScroll will open the Dodo Payments checkout linked to your account. There is no payment to make on this page.",
+      ? "Open the YouScroll popup or the Social panel’s You tab and choose an available monthly or yearly upgrade. YouScroll opens a Paddle checkout linked to your account. Review the amount and billing schedule there before confirming."
+      : "Paid subscriptions are coming soon. When available, choose Upgrade inside the YouScroll popup or the Social panel’s You tab. YouScroll will open a Paddle checkout linked to your account. There is no payment to make on this page.",
   },
   {
     question: "Will the trial charge me automatically?",
-    answer: "Starting the in-app trial does not create a subscription or collect a card. If you later choose a paid upgrade, review the charge date and renewal terms at Dodo checkout. An active trial’s remaining time is passed to checkout. Choosing an upgrade without first starting the trial does not automatically add a trial.",
+    answer: "Starting the in-app trial does not create a subscription or collect a card. If you later choose a paid upgrade, review the charge date and renewal terms at Paddle checkout. An active trial’s remaining time is passed to checkout. Choosing an upgrade without first starting the trial does not automatically add a trial.",
   },
   {
     question: "Can I cancel my subscription?",
-    answer: "Yes. Manage billing inside YouScroll opens Dodo’s customer portal. Cancellation stops future renewals, and paid access continues until the end of your paid period. See the refund policy for refunds and billing mistakes.",
+    answer: "Yes. Manage billing inside YouScroll opens Paddle’s customer portal. Cancellation stops future renewals, and paid access continues until the end of your paid period. You can also get a full refund of any payment within 14 days; the refund policy explains how.",
   },
   {
     question: "What if a streaming site update breaks a feature?",
-    answer: "YouTube, Netflix, Prime Video, JioHotstar and Crunchyroll change their sites and players without notice. That can stop features such as sync, chat, voice or overlays on that service until we release a compatibility update. Temporary disruptions like this don’t qualify for a refund, except where the law requires it. The terms of service and refund policy explain this.",
+    answer: "YouTube, Netflix, Prime Video, JioHotstar and Crunchyroll change their sites and players without notice. That can stop features such as sync, chat, voice or overlays on that service until we release a compatibility update. Outside the 14-day refund window, temporary disruptions like this don’t qualify for a refund, except where the law requires it. The terms of service and refund policy explain this.",
+  },
+  {
+    question: "Who handles payments?",
+    answer: "Paddle.com is our online reseller and the merchant of record for every YouScroll order. Paddle processes the payment, adds any sales tax or VAT, sends your receipts and handles billing questions and refunds. YouScroll never receives your card details.",
   },
   {
     question: "Does YouScroll include my streaming subscriptions?",
@@ -113,17 +117,17 @@ export default function PricingPage() {
               <div className="ys-price-card-top"><span className="ys-price-label">THE WHOLE GANG</span><span className="ys-price-status">{release.paidAvailable ? "Pro" : release.socialAvailable ? "Try it free" : "Coming soon"}</span></div>
               <h3 id="ys-pro-title">Pro<span aria-hidden="true">✦</span></h3>
               <p className="ys-price-description">Bigger rooms. A voice for everyone.</p>
-              {/* No price is shown until paid plans are on sale; until then Pro comes only through the trial. */}
+              {/* Until paid plans are on sale Pro comes only through the trial, but the coming prices are shown so nobody meets them first at checkout. */}
               {release.paidAvailable
                 ? <YouScrollBillingPrice monthly={prices.monthly} yearly={prices.yearly} savingPercent={prices.annualSavingPercent} />
-                : <div className="ys-price-free-cost"><p className="ys-price-amount"><span>Free</span><span className="ys-price-period">/ {trialDays} days</span></p><p className="ys-price-equivalent">Paid plans are not on sale yet.</p></div>}
+                : <div className="ys-price-free-cost"><p className="ys-price-amount"><span>Free</span><span className="ys-price-period">/ {trialDays} days</span></p><p className="ys-price-equivalent">Paid plans coming soon: ${prices.monthly}/month or ${prices.yearly}/year.</p></div>}
               <a className="ys-price-button ys-price-button-pro" href="#ys-start">{release.proCtaLabel} <span aria-hidden="true">↗</span></a>
               <p className="ys-price-trial">{trialDays}-day optional trial · no card to start</p>
               <ul className="ys-price-features"><li>Everything in Free</li><li>Host up to {capacity.pro} on all {marketing.platforms.length} supported services</li><li>Enable voice for everyone in your room</li><li>An animated GIF profile picture</li><li>Your friends join with Free accounts</li></ul>
               <div className="ys-price-card-bottom"><RoomFriends count={capacity.pro} /><span>You + {capacity.pro - 1} friends</span></div>
             </article>
           </div>
-          <p className="ys-pricing-price-note">{release.paidAvailable ? "Prices in USD. Any applicable sales tax or VAT is shown at Dodo Payments checkout. Room sizes include the host." : "Room sizes include the host. Starting the trial needs no payment details."}</p>
+          <p className="ys-pricing-price-note">{release.paidAvailable ? "Prices in USD. Any applicable sales tax or VAT is shown at Paddle checkout. Paddle.com is the merchant of record. Room sizes include the host." : "Prices in USD; any applicable sales tax or VAT is added at checkout. Room sizes include the host. Starting the trial needs no payment details."}</p>
         </section>
 
         <section className="ys-pricing-platforms ys-pricing-wrap" aria-labelledby="ys-platforms-title">
@@ -157,7 +161,7 @@ export default function PricingPage() {
             <li><span>02</span><div><h3>{release.socialAvailable ? "Sign in inside YouScroll" : "When parties launch, sign in"}</h3><p>Open the extension popup and choose Continue with Google.</p></div></li>
             <li><span>03</span><div><h3>Start your {trialDays} days</h3><p>Choose Start trial in YouScroll. No card, and no subscription created by starting the trial.</p></div></li>
           </ol>
-          <p className="ys-pricing-start-footnote">{release.paidAvailable ? "Ready to upgrade?" : "When paid plans launch,"} choose a plan inside YouScroll to open your account’s Dodo checkout. This page does not start a trial or take payment.</p>
+          <p className="ys-pricing-start-footnote">{release.paidAvailable ? "Ready to upgrade?" : "When paid plans launch,"} choose a plan inside YouScroll to open a Paddle checkout linked to your account. This page does not start a trial or take payment.</p>
         </section>
 
         <section className="ys-pricing-faq ys-pricing-wrap" aria-labelledby="ys-faq-title">

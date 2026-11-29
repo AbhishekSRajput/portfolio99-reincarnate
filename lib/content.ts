@@ -3,6 +3,8 @@ import { youScrollMarketing } from "./youscroll-marketing";
 export const profile = {
   brand: "codecube99",
   displayName: "CodeCube99",
+  /** The seller's legal name, as Paddle's seller verification requires in YouScroll's terms. */
+  legalName: "Abhishek Singh",
   tagline: "Big picture. Every little detail.",
   shareDescription: "Software, design & independent products.",
   description:

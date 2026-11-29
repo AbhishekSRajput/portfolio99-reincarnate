@@ -73,7 +73,7 @@ runtime were not imported.
   `/privacy/`, `/support/`, and `/notices/` for its documentation.
 - `youscroll.codecube99.com` serves YouScroll at `/`, with `/pricing/`,
   `/privacy/`, `/support/`, `/notices/`, `/terms/` and `/refunds/`, plus an
-  unlisted, `noindex` `/thanks/` page where Dodo Payments returns buyers.
+  unlisted, `noindex` `/thanks/` page where the payment provider (Paddle.com) returns buyers.
 
 Vercel runs `pnpm build && pnpm check:export` before publishing `out/`.
 
