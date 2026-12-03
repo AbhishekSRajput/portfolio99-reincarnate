@@ -70,6 +70,17 @@
       "src": "^/(privacy|support|notices|pricing|terms|refunds|thanks|uninstall)/$",
       "has": [{ "type": "host", "value": "youscroll\\.codecube99\\.com" }],
       "dest": "/products/youscroll/$1/index.html"
+    },
+    {
+      "src": "^/pay((?:/sandbox)?)/?$",
+      "has": [{ "type": "host", "value": "youscroll\\.codecube99\\.com" }],
+      "headers": { "Referrer-Policy": "strict-origin", "X-Robots-Tag": "noindex" },
+      "dest": "/products/youscroll/pay$1/index.html"
+    },
+    {
+      "src": "^/products/youscroll/pay((?:/sandbox)?)/?$",
+      "headers": { "Referrer-Policy": "strict-origin", "X-Robots-Tag": "noindex" },
+      "dest": "/products/youscroll/pay$1/index.html"
     }
   ]
 }
