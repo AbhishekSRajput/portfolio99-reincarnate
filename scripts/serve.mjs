@@ -46,6 +46,8 @@ export async function resolveExportRequest(
   const hostname = requestHost.toLowerCase().replace(/:\d+$/, "");
   let pathname = decodeURIComponent(url.pathname);
   let rewritten = false;
+  // Response headers a rewrite route adds (the checkout's noindex and referrer policy).
+  let routeHeaders;
 
   // Ordered Vercel routes run before filesystem lookup, including out/index.html.
   for (const route of config.routes) {
@@ -62,6 +64,7 @@ export async function resolveExportRequest(
     if (route.dest) {
       pathname = substitute(route.dest);
       rewritten = true;
+      routeHeaders = route.headers;
       break;
     }
   }
@@ -80,6 +83,7 @@ export async function resolveExportRequest(
   return {
     status: found ? 200 : 404,
     file: found ? file : resolve(root, "404.html"),
+    ...(routeHeaders && { headers: { ...routeHeaders } }),
   };
 }
 

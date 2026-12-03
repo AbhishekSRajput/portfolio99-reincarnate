@@ -73,7 +73,9 @@ runtime were not imported.
   `/privacy/`, `/support/`, and `/notices/` for its documentation.
 - `youscroll.codecube99.com` serves YouScroll at `/`, with `/pricing/`,
   `/privacy/`, `/support/`, `/notices/`, `/terms/` and `/refunds/`, plus an
-  unlisted, `noindex` `/thanks/` page where the payment provider (Paddle.com) returns buyers.
+  unlisted, `noindex` `/thanks/` page where the payment provider (Paddle.com) returns buyers,
+  and the unlisted, `noindex` Paddle checkout pages `/pay/` and `/pay/sandbox/`, which the
+  extension opens with a `?_ptxn=` transaction (served by rewrite, never redirected).
 
 Vercel runs `pnpm build && pnpm check:export` before publishing `out/`.
 
@@ -87,7 +89,9 @@ lists its homepage and notebook directory; PixelGhost's lists its homepage and
 four documentation pages; YouScroll's lists its homepage and six documentation
 pages. Draft notebook details and YouScroll's `/thanks/` retain
 `noindex, follow` and are omitted from every sitemap. Crawling remains allowed
-so search engines can read those directives and each page's canonical URL.
+so search engines can read those directives and each page's canonical URL. The
+one exception is YouScroll's checkout: `/pay/` is disallowed in its robots.txt
+and also sends `X-Robots-Tag: noindex` and `Referrer-Policy: strict-origin`.
 After deployment, submit the three sitemap URLs in Google Search Console for
 the relevant verified property. A sitemap helps discovery; it does not ensure
 indexing or a particular search position.

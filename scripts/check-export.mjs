@@ -26,6 +26,16 @@ const productHosts = {
 // Reachable, canonical, and deliberately noindex: the checkout return page, and the
 // pages the browser opens when either extension is uninstalled.
 const noindexPages = new Set(["/products/youscroll/thanks/", "/products/pixelghost/uninstall/", "/products/youscroll/uninstall/"]);
+// YouScroll's Paddle checkout pages (short path → exported page). The extension and
+// backend pin these exact paths with a `?_ptxn=` query, so they are rewritten, never
+// redirected, and send noindex and referrer headers. They are noindex too.
+const checkoutPages = { "/pay/": "pay", "/pay/sandbox/": "pay/sandbox" };
+for (const page of Object.values(checkoutPages)) noindexPages.add(`/products/youscroll/${page}/`);
+// Only the checkout pages are closed to crawlers; everything else must stay readable
+// so crawlers can see its canonical and noindex metadata.
+const robotsDisallow = {
+  "youscroll.codecube99.com": ["/pay/", "/products/youscroll/pay/"],
+};
 const firstPartyHosts = new Set([
   ...Object.values(productHosts).map(({ host }) => host),
   portfolioHost,
@@ -126,6 +136,12 @@ for (const [file, html] of documents) {
       /<(?:a|area|nav)\b|\brole="link"/i,
       label + ": checkout return must contain no links or navigation",
     );
+  }
+  // No document loads a third-party script. Paddle.js is added at runtime, and only
+  // by the checkout pages' client island when it has a transaction to open.
+  for (const [, src] of html.matchAll(/<script\b[^>]*?\bsrc="([^"]+)"/g)) {
+    const url = new URL(src.replaceAll("&amp;", "&"), baseUrl);
+    assert(firstPartyHosts.has(url.hostname), `${label}: third-party script ${src}`);
   }
   for (const match of html.matchAll(
     /<(?:a|link|script|img)\b[^>]*?\b(?:href|src)="([^"]+)"[^>]*>/g,
@@ -283,6 +299,7 @@ function get(path, host, method = "GET") {
         checkedRequests++;
         resolveRequest({
           status: response.statusCode,
+          headers: response.headers,
           location: response.headers.location,
           contentType: response.headers["content-type"],
           body: Buffer.concat(chunks),
@@ -315,7 +332,11 @@ try {
     const robots = robotsResponse.body.toString();
     assert.match(robots, /User-Agent:\s*\*/i, `${host}: public crawler rules missing`);
     assert.match(robots, /^Allow:\s*\/\s*$/m, `${host}: crawlers must access the public pages`);
-    assert(!/^Disallow:\s*\S/m.test(robots), `${host}: crawlers need to read page-level noindex metadata`);
+    assert.deepEqual(
+      [...robots.matchAll(/^Disallow:[ \t]*(\S*)/gm)].map((match) => match[1]),
+      robotsDisallow[host] ?? [],
+      `${host}: only the checkout pages may be closed to crawlers; others need their noindex metadata read`,
+    );
     assert.deepEqual([...robots.matchAll(/^Sitemap:\s*(\S+)/gm)].map((match) => match[1]), [`https://${host}/sitemap.xml`]);
     const sitemapResponse = await get("/sitemap.xml", host);
     assert.equal(sitemapResponse.status, 200, `${host}: sitemap must be directly accessible`);
@@ -415,6 +436,36 @@ try {
   }
   for (const page of ["guide", "pricing", "thanks", "uninstall"]) {
     assert.equal((await get(`/${page}/`, portfolioHost)).status, 404, "Clean product paths must be host-specific");
+  }
+  // Checkout: every form of the address serves the page itself, so `_ptxn` stays in
+  // the browser's address for Paddle.js; a redirect could drop it.
+  const youscrollHost = productHosts.youscroll.host;
+  const ptxn = "?_ptxn=txn_test1234567890";
+  for (const [path, page] of Object.entries(checkoutPages)) {
+    const html = documents.get(join(root, "products", "youscroll", ...page.split("/"), "index.html"));
+    assert(html, `${path}: missing exported checkout page`);
+    assert.equal(canonicalUrl(html, path), `https://${youscrollHost}${path}`);
+    assert.equal(metadataValue(html, "referrer", path), "strict-origin", `${path}: referrer policy meta`);
+    assert.match(html, /id="pay-title"/, `${path}: checkout heading`);
+    assert.match(html, /href="https:\/\/youscroll\.codecube99\.com\/pricing\/"/, `${path}: fallback link to pricing`);
+    for (const [requestPath, host] of [
+      [path + ptxn, youscrollHost],
+      [path, youscrollHost],
+      [path.slice(0, -1) + ptxn, youscrollHost],
+      [`/products/youscroll${path}${ptxn}`, youscrollHost],
+      [`/products/youscroll${path}${ptxn}`, portfolioHost],
+    ]) {
+      for (const method of ["GET", "HEAD"]) {
+        const response = await get(requestPath, host, method);
+        assert.equal(response.status, 200, `${host}${requestPath}: checkout must be served directly, never redirected`);
+        assert.equal(response.body.toString(), method === "GET" ? html : "", `${host}${requestPath}: wrong checkout document`);
+        assert.equal(response.headers["x-robots-tag"], "noindex", `${host}${requestPath}: X-Robots-Tag`);
+        assert.equal(response.headers["referrer-policy"], "strict-origin", `${host}${requestPath}: Referrer-Policy`);
+      }
+    }
+    for (const host of [portfolioHost, productHosts.pixelghost.host]) {
+      assert.equal((await get(path + ptxn, host)).status, 404, `${host}${path}: checkout is YouScroll's alone`);
+    }
   }
   for (const [slug, { host }] of Object.entries(productHosts)) {
     const assetFiles = [
