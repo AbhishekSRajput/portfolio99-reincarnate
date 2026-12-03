@@ -16,16 +16,19 @@ export type PaddleEnvironment = "live" | "sandbox";
  * as safe to publish, and they can only open checkouts and preview prices.
  * They are not API keys; never put a Paddle API key anywhere in this repo.
  *
- * EMPTY UNTIL THE OWNER SUPPLIES THEM (Paddle > Developer tools >
- * Authentication > Client-side tokens, in each environment). While a token is
- * empty or does not match its environment's prefix, that page shows its static
- * fallback and never loads Paddle.js.
+ * Supplied by the owner on 4 December 2026 from Paddle > Developer tools >
+ * Authentication > Client-side tokens, one per environment (the backend's
+ * local .dev.vars keeps the same values as PADDLE_CLIENT_TOKEN_LIVE and
+ * PADDLE_CLIENT_TOKEN_SANDBOX). To rotate one, create the new token in Paddle,
+ * replace it here and deploy, then revoke the old one. If a token is empty or
+ * does not match its environment's prefix, that page shows its static fallback
+ * and never loads Paddle.js.
  */
 export const YOUSCROLL_PADDLE_CLIENT_TOKENS: Readonly<Record<PaddleEnvironment, string>> = {
   /** Live client-side token: starts with `live_`. */
-  live: "",
+  live: "live_e27658c87d5681b8f3aab84579e",
   /** Sandbox client-side token: starts with `test_`. */
-  sandbox: "",
+  sandbox: "test_990fdb37f816863f9babd7395b3",
 };
 
 /** The only third-party script on this site, loaded only by the /pay/ pages. */

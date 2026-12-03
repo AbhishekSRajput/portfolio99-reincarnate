@@ -22,7 +22,7 @@ This document describes the implementation contracts behind the architecture in 
 | `app/products/youscroll/pay/page.tsx`, `pay/sandbox/page.tsx`, `pay/pay.css` | Paddle checkout pages (live and sandbox): noindex and `strict-origin` referrer metadata, page-scoped styles |
 | `components/youscroll-pay.tsx` | Server-rendered checkout page: brand, theme control, copy, artwork, no-script fallback |
 | `components/youscroll-checkout.tsx` | Client island: validates `_ptxn` and the token, loads Paddle.js once, initializes it, shows busy/open/closed/failed/fallback states |
-| `lib/youscroll-paddle.ts` | Public Paddle client-side tokens (empty until supplied), script and success URLs, token and transaction checks |
+| `lib/youscroll-paddle.ts` | Public Paddle client-side tokens (live and sandbox), script and success URLs, token and transaction checks |
 | `lib/vendor/thinking-orbs/` | MIT-licensed port of thinking-orbs' 20px "working" orb (geometry and 2D paint only), with its licence |
 | `components/youscroll-help.tsx` | Server-rendered support and uninstall pages using shared product content, real email/GitHub actions and native disclosures |
 | `app/products/youscroll/privacy/page.tsx`  | Full supplied YouScroll policy with section navigation                                                   |
