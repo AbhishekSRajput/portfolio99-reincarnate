@@ -865,7 +865,7 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
       items: [
         { label: "Support", title: "Support & issues", text: "Search known issues or report one on GitHub.", href: "/products/youscroll/support/" },
         { label: "Policy", title: "Privacy policy", text: "Settings, GIF pick counts, local face tracking and, for watch parties, accounts.", href: "/products/youscroll/privacy/" },
-        { label: "Plans", title: "Pricing", text: "Free rooms on every supported service, larger Pro rooms and voice, and an optional 40-day trial — with availability clearly marked.", href: "/products/youscroll/pricing/" },
+        { label: "Plans", title: "Pricing", text: "Free rooms on every supported service, larger Pro rooms and voice, and an optional 14-day trial — with availability clearly marked.", href: "/products/youscroll/pricing/" },
         { label: "Terms", title: "Terms of service", text: "The rules for using YouScroll and its paid plan, including third-party compatibility.", href: "/products/youscroll/terms/" },
         { label: "Refunds", title: "Refund policy", text: "Trial activation, cancellation, refunds, service interruptions and billing mistakes.", href: "/products/youscroll/refunds/" },
         { label: "Open source", title: "Third-party notices", text: "The open-source packages, model and assets inside the extension.", href: "/products/youscroll/notices/" },

@@ -56,7 +56,7 @@ export interface YouScrollMarketing {
   links: { home: string; pricing: string; support: string; privacy: string; terms: string; refunds: string };
 }
 
-// YouScroll 2.0 ships the live Social build with the 40-day Pro trial; paid
+// YouScroll 2.0 ships the live Social build with the 14-day Pro trial; paid
 // plans stay off until "paid-live". The pricing page still shows the coming
 // prices, which Paddle's seller review asks to see. Deploy this only once 2.0
 // is live in the Chrome Web Store. Move to "paid-live" only after billing
@@ -70,7 +70,7 @@ export const youScrollMarketing: YouScrollMarketing = {
   name: "YouScroll",
   releaseStage,
   release: getYouScrollRelease(releaseStage),
-  trialDays: 40,
+  trialDays: 14,
   prices: { monthly, yearly, annualSavingPercent: Math.round((1 - yearly / (monthly * 12)) * 100) },
   capacity: { free: 4, pro: 8 },
   platforms: [

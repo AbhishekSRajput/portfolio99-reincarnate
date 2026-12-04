@@ -12,7 +12,7 @@ export const metadata: Metadata = productMetadata(
   "youscroll",
   "refunds",
   "YouScroll refund policy",
-  "YouScroll offers an optional 40-day Pro trial and a full refund of any payment requested within 14 days. Cancel subscriptions any time.",
+  "YouScroll offers an optional 14-day Pro trial and a full refund of any payment requested within 14 days. Cancel subscriptions any time.",
 );
 
 const sections = [
@@ -43,7 +43,7 @@ export default function RefundsPage() {
           <dl className="pp-meta">
             <div>
               <dt>Last updated</dt>
-              <dd>29 November 2026</dd>
+              <dd>4 December 2026</dd>
             </div>
             <div>
               <dt>Applies to</dt>
@@ -64,7 +64,7 @@ export default function RefundsPage() {
           <Toc label="On this page" items={sections} />
           <article className="pp-prose" aria-labelledby="refunds-title">
             <DocSection id="try-first" index={n("try-first")} title={title("try-first")} className="pp-summary">
-              <p>The optional 40-day Pro trial starts when you choose <strong>Start trial</strong>, and you are not charged during it. Signing in, joining a party or hosting a Free room on any supported service does not start the trial. When checkout is available, an upgrade during an active trial preserves the remaining trial time before the first charge. Checkout without an active trial follows the billing date shown there.</p>
+              <p>The optional 14-day Pro trial starts when you choose <strong>Start trial</strong>, and you are not charged during it. Signing in, joining a party or hosting a Free room on any supported service does not start the trial. When checkout is available, an upgrade during an active trial preserves the remaining trial time before the first charge. Checkout without an active trial follows the billing date shown there.</p>
               <p>Local YouTube tools, solo Play on every supported service, hosting rooms for four people including the owner on YouTube, Netflix, Prime Video, JioHotstar and Crunchyroll, and joining a Pro owner’s room remain Free features. Pro adds rooms for eight and voice.</p>
               <p>{youScrollMarketing.release.notice}</p>
             </DocSection>
