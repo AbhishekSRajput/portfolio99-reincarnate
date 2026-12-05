@@ -32,10 +32,10 @@ export function YouScrollBillingPrice({ monthly, yearly, savingPercent }: {
           <span>${(annual ? yearly : monthly).toFixed(2)}</span>
           <span className="ys-price-period">/ {annual ? "year" : "month"}</span>
         </p>
-        <p className="ys-price-equivalent">{annual ? `About $${(yearly / 12).toFixed(2)} a month, billed yearly.` : "Billed monthly. Cancel future renewals anytime."}</p>
+        <p className="ys-price-equivalent">{annual ? `About ${(yearly / 12).toFixed(2)} a month, billed yearly, plus tax where applicable.` : "Billed monthly, plus tax where applicable. Cancel future renewals anytime."}</p>
       </div>
       {/* Both complete prices remain readable in static HTML, without JavaScript. */}
-      <p className="ys-price-alternative">${monthly.toFixed(2)} monthly or ${yearly.toFixed(2)} yearly.</p>
+      <p className="ys-price-alternative">${monthly.toFixed(2)} monthly or ${yearly.toFixed(2)} yearly, plus tax where applicable.</p>
     </div>
   );
 }
