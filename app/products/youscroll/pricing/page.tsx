@@ -120,7 +120,7 @@ export default function PricingPage() {
               {/* Until paid plans are on sale Pro comes only through the trial, but the coming prices are shown so nobody meets them first at checkout. */}
               {release.paidAvailable
                 ? <YouScrollBillingPrice monthly={prices.monthly} yearly={prices.yearly} savingPercent={prices.annualSavingPercent} />
-                : <div className="ys-price-free-cost"><p className="ys-price-amount"><span>Free</span><span className="ys-price-period">/ {trialDays} days</span></p><p className="ys-price-equivalent">Paid plans coming soon: ${prices.monthly}/month or ${prices.yearly}/year.</p></div>}
+                : <div className="ys-price-free-cost"><p className="ys-price-amount"><span>Free</span><span className="ys-price-period">/ {trialDays} days</span></p><p className="ys-price-equivalent">Paid plans coming soon: ${prices.monthly}/month or ${prices.yearly}/year, plus tax where applicable.</p></div>}
               <a className="ys-price-button ys-price-button-pro" href="#ys-start">{release.proCtaLabel} <span aria-hidden="true">↗</span></a>
               <p className="ys-price-trial">{trialDays}-day trial at sign-in · no card needed</p>
               <ul className="ys-price-features"><li>Everything in Free</li><li>Host up to {capacity.pro} on all {marketing.platforms.length} supported services</li><li>Offer voice in your room, and talk in calls</li><li>An animated GIF profile picture</li><li>Your friends join with Free accounts</li></ul>
