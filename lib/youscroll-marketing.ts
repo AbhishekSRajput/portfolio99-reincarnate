@@ -56,12 +56,10 @@ export interface YouScrollMarketing {
   links: { home: string; pricing: string; support: string; privacy: string; terms: string; refunds: string };
 }
 
-// YouScroll 2.0 ships the live Social build with the 14-day Pro trial; paid
-// plans stay off until "paid-live". The pricing page still shows the coming
-// prices, which Paddle's seller review asks to see. Deploy this only once 2.0
-// is live in the Chrome Web Store. Move to "paid-live" only after billing
-// checks pass.
-const releaseStage: YouScrollReleaseStage = "social-live";
+// YouScroll 2.0 ships the live Social build with the 14-day Pro trial and Pro
+// on sale after it. Live checkout passed its purchase and cancellation check on
+// 6 December 2026, and the 2.0 store listing names the prices.
+const releaseStage: YouScrollReleaseStage = "paid-live";
 const monthly = 3.99;
 const yearly = 29.99;
 
