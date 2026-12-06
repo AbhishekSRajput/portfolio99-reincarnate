@@ -823,8 +823,8 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
           title: "Watch it together.",
           tagline: "Joining is always free.",
           description:
-            `Configured Live Social builds require sign-in to host or join. Free rooms hold ${youScrollMarketing.capacity.free} people, including the owner, on every supported service; Pro rooms hold ${youScrollMarketing.capacity.pro} and add voice. Solo Play is free on every supported service too. The optional ${youScrollMarketing.trialDays}-day trial starts only when you choose Start trial. ${youScrollMarketing.release.notice}`,
-          points: ["Synced play, pause and seek", "Free hosting on every supported service", "Optional Pro trial for larger rooms and voice"],
+            `Configured Live Social builds require sign-in to host or join. Free rooms hold ${youScrollMarketing.capacity.free} people, including the owner, on every supported service; Pro rooms hold ${youScrollMarketing.capacity.pro} and add voice. Solo Play is free on every supported service too. Every account's ${youScrollMarketing.trialDays}-day Pro trial starts automatically at first sign-in, with no card. ${youScrollMarketing.release.notice}`,
+          points: ["Synced play, pause and seek", "Free hosting on every supported service", "A Pro trial at sign-in for larger rooms and voice"],
         },
       ],
     },
@@ -865,7 +865,7 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
       items: [
         { label: "Support", title: "Support & issues", text: "Search known issues or report one on GitHub.", href: "/products/youscroll/support/" },
         { label: "Policy", title: "Privacy policy", text: "Settings, GIF pick counts, local face tracking and, for watch parties, accounts.", href: "/products/youscroll/privacy/" },
-        { label: "Plans", title: "Pricing", text: "Free rooms on every supported service, larger Pro rooms and voice, and an optional 14-day trial — with availability clearly marked.", href: "/products/youscroll/pricing/" },
+        { label: "Plans", title: "Pricing", text: "Free rooms on every supported service, larger Pro rooms and voice, and a 14-day trial at sign-in — with availability clearly marked.", href: "/products/youscroll/pricing/" },
         { label: "Terms", title: "Terms of service", text: "The rules for using YouScroll and its paid plan, including third-party compatibility.", href: "/products/youscroll/terms/" },
         { label: "Refunds", title: "Refund policy", text: "Trial activation, cancellation, refunds, service interruptions and billing mistakes.", href: "/products/youscroll/refunds/" },
         { label: "Open source", title: "Third-party notices", text: "The open-source packages, model and assets inside the extension.", href: "/products/youscroll/notices/" },

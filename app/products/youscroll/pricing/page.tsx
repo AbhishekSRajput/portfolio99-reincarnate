@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     question: "When does my free trial start?",
-    answer: `${release.socialAvailable ? "Choose" : "When live Social launches, choose"} Start trial inside YouScroll to activate ${trialDays} days of Pro. It needs no card. Installing, signing in, hosting a Free room on any supported service and joining friends do not start it. Each Google account gets one trial.`,
+    answer: `${release.socialAvailable ? "It starts" : "When live Social launches, it starts"} automatically the first time you sign in to YouScroll: ${trialDays} days of Pro, with no card. Each Google account gets one trial.`,
   },
   {
     question: "Do my friends need Pro too?",
@@ -120,10 +120,10 @@ export default function PricingPage() {
               {/* Until paid plans are on sale Pro comes only through the trial, but the coming prices are shown so nobody meets them first at checkout. */}
               {release.paidAvailable
                 ? <YouScrollBillingPrice monthly={prices.monthly} yearly={prices.yearly} savingPercent={prices.annualSavingPercent} />
-                : <div className="ys-price-free-cost"><p className="ys-price-amount"><span>Free</span><span className="ys-price-period">/ {trialDays} days</span></p><p className="ys-price-equivalent">Paid plans coming soon: ${prices.monthly}/month or ${prices.yearly}/year.</p></div>}
+                : <div className="ys-price-free-cost"><p className="ys-price-amount"><span>Free</span><span className="ys-price-period">/ {trialDays} days</span></p><p className="ys-price-equivalent">Paid plans coming soon: ${prices.monthly}/month or ${prices.yearly}/year, plus tax where applicable.</p></div>}
               <a className="ys-price-button ys-price-button-pro" href="#ys-start">{release.proCtaLabel} <span aria-hidden="true">↗</span></a>
-              <p className="ys-price-trial">{trialDays}-day optional trial · no card to start</p>
-              <ul className="ys-price-features"><li>Everything in Free</li><li>Host up to {capacity.pro} on all {marketing.platforms.length} supported services</li><li>Enable voice for everyone in your room</li><li>An animated GIF profile picture</li><li>Your friends join with Free accounts</li></ul>
+              <p className="ys-price-trial">{trialDays}-day trial at sign-in · no card needed</p>
+              <ul className="ys-price-features"><li>Everything in Free</li><li>Host up to {capacity.pro} on all {marketing.platforms.length} supported services</li><li>Offer voice in your room, and talk in calls</li><li>An animated GIF profile picture</li><li>Your friends join with Free accounts</li></ul>
               <div className="ys-price-card-bottom"><RoomFriends count={capacity.pro} /><span>You + {capacity.pro - 1} friends</span></div>
             </article>
           </div>
@@ -159,7 +159,7 @@ export default function PricingPage() {
           <ol className="ys-pricing-steps">
             <li><span>01</span><div><h3>Make yourself at home</h3><p>{release.socialAvailable ? "Install YouScroll and enjoy free solo Play on every supported service, plus the YouTube tools." : "Install YouScroll and enjoy the free YouTube tools."}</p></div></li>
             <li><span>02</span><div><h3>{release.socialAvailable ? "Sign in inside YouScroll" : "When parties launch, sign in"}</h3><p>Open the extension popup and choose Continue with Google.</p></div></li>
-            <li><span>03</span><div><h3>Start your {trialDays} days</h3><p>Choose Start trial in YouScroll. No card, and no subscription created by starting the trial.</p></div></li>
+            <li><span>03</span><div><h3>Your {trialDays} days start</h3><p>Your Pro trial starts as soon as you sign in. No card, and no subscription is created.</p></div></li>
           </ol>
           <p className="ys-pricing-start-footnote">{release.paidAvailable ? "Ready to upgrade?" : "When paid plans launch,"} choose a plan inside YouScroll to open a Paddle checkout linked to your account. This page does not start a trial or take payment.</p>
         </section>
