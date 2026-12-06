@@ -947,22 +947,33 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
     },
     notices: {
       intro: "YouScroll includes software developed by third parties. This covers the production packages and build-generated runtime and CSS in the distributed extension, built from the committed lockfile.",
-      introStrong: "Build-time and test-only tools that emit no distributed code are not listed.",
-      note: "The settings popup bundles its React UI dependencies. The content script bundles gifenc for local GIF optimization and an adapted pico face-detector fallback. An extension-owned worker bundles MediaPipe with its local model and WebAssembly runtime. Nothing is downloaded at runtime. The ten built-in GIFs were supplied by the project owner.",
+      introStrong: "Build-time and test-only tools that emit no distributed code — TypeScript, ESLint, Prettier, Vitest, PostCSS and their dependencies — are not listed.",
+      note: "The settings popup bundles its React UI dependencies. The content script uses a packaged GIF worker for local optimization and an adapted pico face-detector fallback with a lazily loaded packaged cascade. An extension-owned worker bundles MediaPipe with its local model and WebAssembly runtime. Nothing is downloaded at runtime. The 90 built-in GIFs were supplied by the project owner for Play; only 24 of them, the animal and meme GIFs, are also offered as Pro animated profile pictures, and GIFs showing characters or real people are not. The four free profile pictures were drawn for YouScroll after the Play Pals characters.",
       groups: [
         {
           title: "Bundled runtime packages",
-          note: "@radix-ui/react-switch brings with it the Radix primitives it is built from — @radix-ui/primitive, react-compose-refs, react-context, react-primitive, react-use-controllable-state, react-use-effect-event, react-use-layout-effect and react-use-size — all published by the same project under the MIT License.",
+          note: "@radix-ui/react-switch brings with it the Radix primitives it is built from — @radix-ui/primitive, react-compose-refs, react-context, react-primitive, react-use-controllable-state, react-use-effect-event, react-use-layout-effect and react-use-size — all published by the same project under the MIT License. gifenc runs only after a user chooses a GIF and re-encodes it locally; no media is sent away.",
           packages: [
             { name: "React", version: "18.3.1", license: "MIT", role: "Settings popup UI", source: "https://github.com/facebook/react/tree/v18.3.1/packages/react", sourceLabel: "facebook/react" },
             { name: "React DOM", version: "18.3.1", license: "MIT", role: "Settings popup rendering", source: "https://github.com/facebook/react/tree/v18.3.1/packages/react-dom", sourceLabel: "facebook/react" },
-            { name: "@radix-ui/react-slot", version: "1.3.3", license: "MIT", role: "Popup component composition", source: "https://github.com/radix-ui/primitives", sourceLabel: "radix-ui/primitives" },
-            { name: "@radix-ui/react-switch", version: "1.3.7", license: "MIT", role: "Accessible toggle in the popup", source: "https://github.com/radix-ui/primitives", sourceLabel: "radix-ui/primitives" },
+            { name: "@radix-ui/react-slot", version: "1.5.0", license: "MIT", role: "Popup component composition", source: "https://github.com/radix-ui/primitives", sourceLabel: "radix-ui/primitives" },
+            { name: "@radix-ui/react-switch", version: "1.4.1", license: "MIT", role: "Accessible toggle in the popup", source: "https://github.com/radix-ui/primitives", sourceLabel: "radix-ui/primitives" },
             { name: "clsx", version: "2.1.1", license: "MIT", role: "Conditional class names", source: "https://github.com/lukeed/clsx/tree/v2.1.1", sourceLabel: "lukeed/clsx" },
             { name: "tailwind-merge", version: "2.6.1", license: "MIT", role: "Tailwind class deduplication", source: "https://github.com/dcastil/tailwind-merge/tree/v2.6.1", sourceLabel: "dcastil/tailwind-merge" },
-            { name: "lucide-react", version: "0.462.0", license: "ISC", role: "Popup icon", source: "https://github.com/lucide-icons/lucide", sourceLabel: "lucide-icons/lucide" },
             { name: "gifenc", version: "1.0.3", license: "MIT", role: "Local lossless GIF re-encoding", source: "https://github.com/mattdesl/gifenc", sourceLabel: "mattdesl/gifenc" },
             { name: "@mediapipe/tasks-vision", version: "0.10.32", license: "Apache-2.0", role: "Local face-landmark worker and WASM", source: "https://github.com/google-ai-edge/mediapipe", sourceLabel: "google-ai-edge/mediapipe" },
+          ],
+        },
+        {
+          title: "Effects and fonts",
+          note: "metal-fx’s own NOTICE records that its bundle includes the liquidMetal fragment shader and a sizing vertex shader from Paper Shaders (github.com/paper-design/shaders), copyright Paper Design, Inc., under the Apache License 2.0, unmodified. The Hairline kernel is copied as published with one line added so it can be imported as a module; the figures drawn on it are original to YouScroll. The Geist font files come unmodified from @fontsource-variable/geist and @fontsource-variable/geist-mono 5.3.0, with the full license shipped beside them as fonts/OFL.txt.",
+          packages: [
+            { name: "border-beam", version: "1.4.1", license: "MIT", role: "Highlight and loading beams", source: "https://www.npmjs.com/package/border-beam", sourceLabel: "npm: border-beam" },
+            { name: "thinking-orbs", version: "0.3.2", license: "MIT", role: "Wait indicators", source: "https://www.npmjs.com/package/thinking-orbs", sourceLabel: "npm: thinking-orbs" },
+            { name: "metal-fx", version: "2.0.11", license: "MIT", role: "Popup Upgrade button", source: "https://www.npmjs.com/package/metal-fx", sourceLabel: "npm: metal-fx" },
+            { name: "voice-glow", version: "0.3.0", license: "MIT", role: "Glow while in a voice call", source: "https://www.npmjs.com/package/voice-glow", sourceLabel: "npm: voice-glow" },
+            { name: "Hairline kernel (vendored)", version: "0.5.1", license: "MIT", role: "Line figures", source: "https://github.com/lucasmarkes/hairline", sourceLabel: "lucasmarkes/hairline" },
+            { name: "Geist and Geist Mono", version: "5.3.0", license: "OFL-1.1", role: "Interface type (fonts)", source: "https://github.com/vercel/geist-font", sourceLabel: "vercel/geist-font" },
           ],
         },
         {
@@ -977,7 +988,7 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
         {
           title: "Build-generated runtime and CSS",
           packages: [
-            { name: "Vite", version: "8.1.5", license: "MIT", role: "Module-preload runtime", source: "https://github.com/vitejs/vite/tree/v8.1.5/packages/vite", sourceLabel: "vitejs/vite" },
+            { name: "Vite", version: "8.3.5", license: "MIT", role: "Module-preload runtime", source: "https://github.com/vitejs/vite/tree/v8.3.5/packages/vite", sourceLabel: "vitejs/vite" },
             { name: "@crxjs/vite-plugin", version: "2.7.1", license: "MIT", role: "Content-script loader runtime", source: "https://github.com/crxjs/chrome-extension-tools/tree/v2.7.1/packages/vite-plugin", sourceLabel: "crxjs/chrome-extension-tools" },
             { name: "Tailwind CSS", version: "3.4.19", license: "MIT", role: "Preflight and generated utility CSS", source: "https://github.com/tailwindlabs/tailwindcss/tree/v3.4.19", sourceLabel: "tailwindlabs/tailwindcss" },
             { name: "tailwindcss-animate", version: "1.0.7", license: "MIT", role: "Generated animation CSS", source: "https://github.com/jamiebuilds/tailwindcss-animate/tree/v1.0.7", sourceLabel: "jamiebuilds/tailwindcss-animate" },
@@ -987,7 +998,7 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
       licenses: [
         {
           name: "MIT License",
-          appliesTo: "React, React DOM, the Radix UI primitives, clsx, tailwind-merge, gifenc, the pico adaptation and cascade, Vite, @crxjs/vite-plugin, Tailwind CSS, tailwindcss-animate",
+          appliesTo: "React, React DOM, the Radix UI primitives, clsx, tailwind-merge, gifenc, the pico adaptation and cascade, border-beam, thinking-orbs, metal-fx, voice-glow, the Hairline kernel, Vite, @crxjs/vite-plugin, Tailwind CSS, tailwindcss-animate",
           copyrights: [
             "Copyright (c) Facebook, Inc. and its affiliates.",
             "Copyright (c) 2022 WorkOS",
@@ -996,6 +1007,8 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
             "Copyright (c) 2017 Matt DesLauriers",
             "Copyright (c) 2013 Nenad Markus (pico and facefinder)",
             "Copyright (c) Nenad Markus (pico.js)",
+            "Copyright (c) 2026 Jakub Antalik (border-beam, thinking-orbs, metal-fx, voice-glow)",
+            "Copyright (c) 2026 Lucas Marques (Hairline)",
             "Copyright (c) 2019-present, VoidZero Inc. and Vite contributors",
             "Copyright (c) 2019 jacksteamdev",
             "Copyright (c) Tailwind Labs, Inc.",
@@ -1003,13 +1016,20 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
           ],
           paragraphs: MIT_TEXT,
         },
-        { name: "ISC License", appliesTo: "lucide-react", copyrights: [LUCIDE_COPYRIGHT], paragraphs: ISC_TEXT },
         {
           name: "Apache License 2.0",
-          appliesTo: "@mediapipe/tasks-vision, its WASM runtime, and the Face Landmarker model",
-          copyrights: ["Copyright Google LLC and the MediaPipe authors"],
+          appliesTo: "@mediapipe/tasks-vision, its WASM runtime, the Face Landmarker model, and the Paper Shaders code inside metal-fx",
+          copyrights: ["Copyright Google LLC and the MediaPipe authors", "Copyright Paper Design, Inc. (Paper Shaders)"],
           paragraphs: [
             "Licensed under the Apache License, Version 2.0. The complete license text is included as LICENSE in the distributed extension and is available at https://www.apache.org/licenses/LICENSE-2.0.",
+          ],
+        },
+        {
+          name: "SIL Open Font License 1.1",
+          appliesTo: "Geist and Geist Mono",
+          copyrights: ["Copyright 2024 The Geist Project Authors"],
+          paragraphs: [
+            "Licensed under the SIL Open Font License, Version 1.1. The complete license text is shipped beside the fonts as fonts/OFL.txt in the distributed extension and is available at https://openfontlicense.org.",
           ],
         },
       ],
