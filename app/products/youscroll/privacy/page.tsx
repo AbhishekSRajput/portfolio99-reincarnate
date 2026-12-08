@@ -8,6 +8,8 @@ import { DocIntro, DocSection, ProductBar, Toc } from "@/components/product-ui";
 // Source: the YouScroll repository's docs/public-docs/PRIVACY.md (5 December 2026),
 // plus the /pay/ checkout page lines the owner's checkout brief added on 4 December 2026.
 // 6 December 2026: Pro went on sale, so the paid-plans line no longer says it is coming.
+// 9 December 2026: browser-neutral wording, and both stores named, for the Microsoft
+// Edge Add-ons listing (YouScroll repository docs/public-docs/PRIVACY.md, 9 December 2026).
 export const metadata: Metadata = productMetadata(
   "youscroll",
   "privacy",
@@ -55,7 +57,7 @@ export default function PrivacyPage() {
           <dl className="pp-meta">
             <div>
               <dt>Last updated</dt>
-              <dd>6 December 2026</dd>
+              <dd>9 December 2026</dd>
             </div>
             <div>
               <dt>Version</dt>
@@ -85,7 +87,7 @@ export default function PrivacyPage() {
             </DocSection>
 
             <DocSection id="updating-from-the-youtube-only-version" index={n("updating-from-the-youtube-only-version")} title={title("updating-from-the-youtube-only-version")}>
-              <p>Version 2.0 adds Live Social. Chrome asks you to approve access to Netflix, Prime Video, JioHotstar and Crunchyroll and keeps YouScroll off until you do. Nothing new is sent to YouScroll until you sign in. You can turn Social off, or disable each site, in the popup.</p>
+              <p>Version 2.0 adds Live Social. Your browser asks you to approve access to Netflix, Prime Video, JioHotstar and Crunchyroll and keeps YouScroll off until you do. Nothing new is sent to YouScroll until you sign in. You can turn Social off, or disable each site, in the popup.</p>
             </DocSection>
 
             <DocSection id="install-and-uninstall-pages" index={n("install-and-uninstall-pages")} title={title("install-and-uninstall-pages")}>
@@ -96,7 +98,7 @@ export default function PrivacyPage() {
               <p><code>chrome.storage.sync</code> holds enabled features, the preferred right-column tab and a display-name preference used by the watch-party interface. Browser sync may copy these settings between your own browsers. These settings contain no watch history or credentials, and the developer receives no copy of them. The movable Social and Play bar keeps new position changes in memory for the current page visit and starts centered on each fresh page load. Coordinates saved by older versions in <code>chrome.storage.local</code> are no longer read. The Social preview&#x27;s demo profile, friends, chat and party state reset when the module remounts.</p>
               <p>In Live Social builds, Social asks you to agree to the <ProductLink href="/products/youscroll/terms/">Terms of Service</ProductLink> and this policy before it shows anything else, and sign-in waits for that agreement. The extension keeps only the version of the terms you agreed to (the terms page&#x27;s date), in <code>chrome.storage.local</code>, so it asks again on this browser profile only when the terms change. That local copy does not sync and is removed when you uninstall the extension. When you sign in, the extension also sends that version to the YouScroll backend, which keeps it on your account as a record of your agreement (see Live Social accounts). Signing out and deleting your account never depend on it.</p>
               <p>Play&#x27;s GIFs are the reaction GIFs packaged with the extension; you cannot import or save GIFs of your own. To list your most used GIFs first in the All tab, the extension keeps a count and the time of your last pick for each packaged GIF id in <code>chrome.storage.local</code>. It holds nothing else: no video, title, page address or watch history. The counts stay on this browser profile, do not sync and are never sent anywhere; uninstalling the extension removes them. GIFs saved by earlier versions are deleted from local storage when the extension updates.</p>
-              <p>On-screen artwork, decoded GIF frames, imported face images and selected stickers remain transient tab memory. No drawing, captured video frame or face geometry is written to Chrome storage. The current video&#x27;s id is used temporarily to avoid carrying artwork onto another video; no watch history is kept. Artwork survives same-video player-mode changes and is discarded by Clear all, navigation, disabling the feature or closing the tab.</p>
+              <p>On-screen artwork, decoded GIF frames, imported face images and selected stickers remain transient tab memory. No drawing, captured video frame or face geometry is written to extension storage. The current video&#x27;s id is used temporarily to avoid carrying artwork onto another video; no watch history is kept. Artwork survives same-video player-mode changes and is discarded by Clear all, navigation, disabling the feature or closing the tab.</p>
             </DocSection>
 
             <DocSection id="live-social-accounts" index={n("live-social-accounts")} title={title("live-social-accounts")}>
@@ -156,7 +158,7 @@ export default function PrivacyPage() {
             </DocSection>
 
             <DocSection id="the-pop-out-player" index={n("the-pop-out-player")} title={title("the-pop-out-player")}>
-              <p>The pop-out button hands the video you are already watching to your browser&#x27;s built-in Picture-in-Picture window. The video never leaves the browser, no extra permission is involved, and nothing about it is recorded or sent anywhere. YouScroll only asks the browser to open and close that window; the window itself is Chrome&#x27;s, not this extension&#x27;s.</p>
+              <p>The pop-out button hands the video you are already watching to your browser&#x27;s built-in Picture-in-Picture window. The video never leaves the browser, no extra permission is involved, and nothing about it is recorded or sent anywhere. YouScroll only asks the browser to open and close that window; the window itself is the browser&#x27;s, not this extension&#x27;s.</p>
             </DocSection>
 
             <DocSection id="permissions-and-network-destinations" index={n("permissions-and-network-destinations")} title={title("permissions-and-network-destinations")}>
@@ -164,12 +166,12 @@ export default function PrivacyPage() {
                 <div><dt><code>storage</code></dt><dd>Local settings, per-device GIF pick counts and, in live builds, the 30-second navigation handoff and the tab that joined a voice call in protected session storage. Sign-in credentials live in the extension&#x27;s own IndexedDB, which needs no permission.</dd></div>
                 <div><dt><code>https://www.youtube.com/*</code></dt><dd>Runs the content script on YouTube pages.</dd></div>
                 <div><dt>Netflix, Prime Video, JioHotstar and Crunchyroll, live builds only</dt><dd>Run Social and Play on <code>www.netflix.com</code>, <code>www.primevideo.com</code>, <code>www.hotstar.com</code> and <code>www.crunchyroll.com</code>. Each site can be turned off in the popup.</dd></div>
-                <div><dt>One configured backend origin</dt><dd>Live Social API requests and sockets after explicit sign-in. This is a CSP/CORS destination, not an optional host permission. The Chrome Web Store build uses <code>https://api.youscroll.codecube99.com</code>.</dd></div>
+                <div><dt>One configured backend origin</dt><dd>Live Social API requests and sockets after explicit sign-in. This is a CSP/CORS destination, not an optional host permission. The store builds, on the Chrome Web Store and Microsoft Edge Add-ons, use <code>https://api.youscroll.codecube99.com</code>.</dd></div>
                 <div><dt>YouTube oEmbed and <code>i.ytimg.com</code></dt><dd>Titles and thumbnails for public YouTube room cards viewed on YouTube.</dd></div>
                 <div><dt><code>identity</code>, live builds only</dt><dd>Opens Google&#x27;s account-selection and sign-in flow through the browser identity API.</dd></div>
                 <div><dt><code>offscreen</code>, live builds only</dt><dd>Runs a voice call in a hidden extension page, away from the video page.</dd></div>
-                <div><dt><code>sidePanel</code></dt><dd>Shows YouScroll&#x27;s own packaged page in Chrome&#x27;s side panel when you turn on the Side panel option. It is offered only beside YouTube tabs and, in live builds, the streaming sites above. It reads no page and sees no other tab&#x27;s address. The tab beside it sends the panel the same Social and Play state the floating bar would show, and the panel&#x27;s choices go back to that tab; nothing new leaves the browser.</dd></div>
-                <div><dt>Microphone, on request</dt><dd>Voice calls only. Chrome asks you on an extension page the first time you choose Unmute.</dd></div>
+                <div><dt><code>sidePanel</code></dt><dd>Shows YouScroll&#x27;s own packaged page in the browser&#x27;s side panel (the sidebar in Microsoft Edge) when you turn on the Side panel option. It is offered only beside YouTube tabs and, in live builds, the streaming sites above. It reads no page and sees no other tab&#x27;s address. The tab beside it sends the panel the same Social and Play state the floating bar would show, and the panel&#x27;s choices go back to that tab; nothing new leaves the browser.</dd></div>
+                <div><dt>Microphone, on request</dt><dd>Voice calls only. Your browser asks you on an extension page the first time you choose Unmute.</dd></div>
                 <div><dt>Cloudflare Realtime, STUN and TURN</dt><dd>Carry voice-call audio between the people in a call. Used only during a call; TURN relays it only when a network blocks a direct connection.</dd></div>
                 <div><dt>Paddle checkout and customer portal pages</dt><dd>Opened in a new tab only when you choose Upgrade (through YouScroll&#x27;s <code>/pay/</code> page, which loads Paddle&#x27;s checkout script) or Manage billing, once paid plans are on sale. The extension sends no request to Paddle itself.</dd></div>
               </dl>
@@ -183,11 +185,11 @@ export default function PrivacyPage() {
             </DocSection>
 
             <DocSection id="distribution-and-changes" index={n("distribution-and-changes")} title={title("distribution-and-changes")}>
-              <p>Store disclosures must match the actual build being distributed. The local preview and a live build have different permissions and data flows; a live build must not reuse a no-account/no-collection store declaration. This policy will be updated when the shipped behavior or its data handling changes.</p>
+              <p>YouScroll is published on the Chrome Web Store and Microsoft Edge Add-ons. Both stores receive the same package, so this policy applies to either install in the same way. Store disclosures must match the actual build being distributed. The local preview and a live build have different permissions and data flows; a live build must not reuse a no-account/no-collection store declaration. This policy will be updated when the shipped behavior or its data handling changes.</p>
             </DocSection>
 
             <DocSection id="limited-use" index={n("limited-use")} title={title("limited-use")}>
-              <p>YouScroll&#x27;s use of the information it receives follows the Chrome Web Store User Data Policy, including its Limited Use requirements. Information is used only to provide and secure the features described here. It is not sold, not used for advertising, credit or lending, and not read by people except to handle a report, keep the service secure, meet legal obligations or with your permission.</p>
+              <p>YouScroll&#x27;s use of the information it receives follows the Chrome Web Store User Data Policy, including its Limited Use requirements, and the copy installed from Microsoft Edge Add-ons handles information in exactly the same way. Information is used only to provide and secure the features described here. It is not sold, not used for advertising, credit or lending, and not read by people except to handle a report, keep the service secure, meet legal obligations or with your permission.</p>
             </DocSection>
 
             <DocSection id="children" index={n("children")} title={title("children")}>
