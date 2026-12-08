@@ -869,6 +869,7 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
         { label: "Terms", title: "Terms of service", text: "The rules for using YouScroll and its paid plan, including third-party compatibility.", href: "/products/youscroll/terms/" },
         { label: "Refunds", title: "Refund policy", text: "Trial activation, cancellation, refunds, service interruptions and billing mistakes.", href: "/products/youscroll/refunds/" },
         { label: "Open source", title: "Third-party notices", text: "The open-source packages, model and assets inside the extension.", href: "/products/youscroll/notices/" },
+        { label: "Compare", title: "YouScroll vs Teleparty", text: "Services, prices, room sizes and voice side by side, from each product's own pages.", href: "/products/youscroll/teleparty-alternative/" },
       ],
     },
     cta: {

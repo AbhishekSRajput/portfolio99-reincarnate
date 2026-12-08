@@ -19,8 +19,8 @@ const productHosts = {
   youscroll: {
     host: "youscroll.codecube99.com",
     name: "YouScroll",
-    pages: ["", "pricing", "privacy", "support", "notices", "terms", "refunds", "thanks", "uninstall"],
-    sitemap: ["", "pricing", "privacy", "support", "notices", "terms", "refunds"],
+    pages: ["", "pricing", "privacy", "support", "notices", "terms", "refunds", "teleparty-alternative", "youtube-watch-party", "netflix-watch-party", "prime-video-watch-party", "jiohotstar-watch-party", "crunchyroll-watch-party", "thanks", "uninstall"],
+    sitemap: ["", "pricing", "privacy", "support", "notices", "terms", "refunds", "teleparty-alternative", "youtube-watch-party", "netflix-watch-party", "prime-video-watch-party", "jiohotstar-watch-party", "crunchyroll-watch-party"],
   },
 };
 // Reachable, canonical, and deliberately noindex: the checkout return page, and the

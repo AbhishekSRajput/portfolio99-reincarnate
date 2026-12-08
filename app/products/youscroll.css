@@ -89,6 +89,7 @@
 .ys-platforms{margin-top:65px;padding-top:35px;border-top:1px solid #d7c8dd;text-align:center}
 .ys-platforms>p:first-child{font-size:11px;color:#74637a}
 .ys-platforms>div{display:flex;justify-content:center;flex-wrap:wrap;gap:18px 40px;margin-top:23px;font-size:19px;font-weight:750;letter-spacing:-.05em}
+.ys-platforms>div a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .ys-play-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .ys-play-card{border-radius:25px;overflow:hidden;color:#311d38;border:1px solid #ffffff15}
 .ys-play-card-doodle{background:#dfc9f7}.ys-play-card-react{background:#ffbdc9}

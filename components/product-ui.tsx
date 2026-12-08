@@ -11,6 +11,7 @@ import {
 import { Arrow, CubeMark } from "./icons";
 import { ThemeToggle } from "./site-shell";
 import { YouScrollHeader } from "./youscroll-header";
+import type { YouScrollServiceSlug } from "@/lib/youscroll-services";
 
 // Shared building blocks for product homes and their documentation pages.
 
@@ -24,6 +25,8 @@ export type ProductPage =
   | "notices"
   | "terms"
   | "refunds"
+  | "teleparty-alternative"
+  | YouScrollServiceSlug
   | "thanks"
   | "uninstall";
 
