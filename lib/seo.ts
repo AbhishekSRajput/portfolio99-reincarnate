@@ -19,6 +19,16 @@ export function shareImage(kind: ImageKind = "portfolio") {
   };
 }
 
+/**
+ * A product home's title, shared by its metadata and structured data. YouScroll's
+ * names what people search for; its tagline stays on the page and share image.
+ */
+export function productHomeTitle(product: (typeof projects)[number]) {
+  return product.slug === "youscroll"
+    ? "YouScroll — Watch party extension for Netflix, YouTube & more"
+    : `${product.name} — ${product.tagline}`;
+}
+
 /** Explicit page metadata prevents inherited canonicals and social-card drift. */
 export function pageMetadata({
   title,
@@ -123,7 +133,7 @@ export function productStructuredData(product: (typeof projects)[number]) {
         "@type": "WebPage",
         "@id": `${url}#webpage`,
         url,
-        name: `${product.name} — ${product.tagline}`,
+        name: productHomeTitle(product),
         description: product.description,
         isPartOf: { "@id": website["@id"] },
         mainEntity: { "@id": `${url}#software` },

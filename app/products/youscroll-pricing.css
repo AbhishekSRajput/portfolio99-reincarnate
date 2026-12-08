@@ -92,6 +92,8 @@
 .ys-pricing-platforms h2 { font-size: 0.85rem; font-weight: 500; color: var(--ys-pricing-muted); }
 .ys-pricing-platforms ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 13px 34px; padding: 0; margin: 24px 0 17px; }
 .ys-pricing-platforms li { font-size: clamp(0.95rem, 2vw, 1.18rem); font-weight: 700; letter-spacing: -0.04em; }
+.ys-pricing-platforms a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.ys-pricing-platforms a:hover { color: var(--ys-pricing-purple); }
 .ys-pricing-platforms p { font-size: 0.72rem; line-height: 1.6; color: var(--ys-pricing-muted); }
 .ys-pricing-compare { padding-top: 80px; }
 .ys-pricing-section-heading { margin-bottom: 31px; }

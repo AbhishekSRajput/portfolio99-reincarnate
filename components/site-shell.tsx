@@ -276,6 +276,7 @@ export function SiteFooter() {
           <ProductLink href="/products/youscroll/terms/">Terms</ProductLink>
           <ProductLink href="/products/youscroll/refunds/">Refunds</ProductLink>
           <ProductLink href="/products/youscroll/notices/">Notices</ProductLink>
+          <ProductLink href="/products/youscroll/teleparty-alternative/">vs Teleparty</ProductLink>
           <a href={`mailto:${email}`}>Contact</a>
         </nav>
         <ProductLink href="/" className="ys-footer-credit">Made by CodeCube99 ↗</ProductLink>

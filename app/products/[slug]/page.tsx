@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ProductLink } from "@/components/product-link";
-import { productMetadata, productStructuredData } from "@/lib/seo";
+import { productHomeTitle, productMetadata, productStructuredData } from "@/lib/seo";
 import { StructuredData } from "@/components/structured-data";
 import { notFound } from "next/navigation";
 import { productEmail, projects, productGuides } from "@/lib/content";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = projects.find((entry) => entry.slug === slug);
   if (!product) return {};
-  const metadata = productMetadata(product.slug, "", `${product.name} — ${product.tagline}`, product.description);
+  const metadata = productMetadata(product.slug, "", productHomeTitle(product), product.description);
   if (product.slug === "pixelghost" || product.slug === "youscroll") {
     // Both product hosts verify ownership from their static home documents.
     // Keep this public token after Google verification succeeds.

@@ -4,12 +4,14 @@ import { YouScrollBillingPrice } from "@/components/youscroll-pricing";
 import { productEmail } from "@/lib/content";
 import { productMetadata } from "@/lib/seo";
 import { youScrollMarketing as marketing } from "@/lib/youscroll-marketing";
+import { serviceSlugFor } from "@/lib/youscroll-services";
+import { productHref } from "@/lib/site-urls";
 import "../../youscroll-pricing.css";
 
 const { release, prices, capacity, trialDays } = marketing;
 
 export const metadata: Metadata = productMetadata(
-  "youscroll", "pricing", "Free & Pro plans — YouScroll",
+  "youscroll", "pricing", "YouScroll pricing: Free & Pro watch party plans",
   release.socialAvailable
     ? `Host up to ${capacity.free} people on all ${marketing.platforms.length} supported services for free. Try ${trialDays} days of Pro for rooms of ${capacity.pro} and voice. ${release.paidAvailable ? `Pro: $${prices.monthly}/month or $${prices.yearly}/year.` : `Pro will cost $${prices.monthly}/month or $${prices.yearly}/year when paid plans launch.`}`
     : `YouScroll's YouTube tools are free. Explore the coming Free and Pro watch-party plans, with an optional ${trialDays}-day Pro trial.`,
@@ -132,7 +134,7 @@ export default function PricingPage() {
 
         <section className="ys-pricing-platforms ys-pricing-wrap" aria-labelledby="ys-platforms-title">
           <h2 id="ys-platforms-title">Same friends. More places to press play.</h2>
-          <ul>{marketing.platforms.map((platform) => <li key={platform.id}>{platform.name}</li>)}</ul>
+          <ul>{marketing.platforms.map((platform) => { const slug = serviceSlugFor(platform.id); return <li key={platform.id}>{slug ? <a href={productHref("youscroll", slug)}>{platform.name}</a> : platform.name}</li>; })}</ul>
           <p>{release.socialAvailable ? "Free and Pro both support every service above." : "Streaming support is coming with live watch parties."} Everyone needs their own access to the title.</p>
         </section>
 
