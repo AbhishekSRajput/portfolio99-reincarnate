@@ -1039,8 +1039,7 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
   },
 };
 
-// The reference contains titles/excerpts but no completed article bodies.
-// These remain explicitly labelled drafts until the author provides full text.
+// Journal essays completed at the author's request, with further reading.
 export const notes = [
   {
     slug: "the-case-for-being-a-generalist",
@@ -1050,6 +1049,43 @@ export const notes = [
     tags: ["Generalist", "Career"],
     excerpt:
       "Depth is what gets rewarded on paper. Range is what actually ships a product when the team is one person.",
+    body: [
+      "Job titles make work look tidier than it is. There’s a designer, a frontend developer, a backend developer. Then you build something yourself and a single decision touches all three.",
+      "Take a settings screen. You need to decide what belongs there, make the controls understandable, save the choices, handle a failed save, and make sure the whole thing still works on a small screen. The feature is only finished when those pieces agree with each other.",
+      "That’s the part of being a generalist I like: following a problem far enough to actually solve it. If an interaction feels wrong, I want to look at the layout, the wording, and the code behind it. I don’t want my job title to decide where I stop looking.",
+      "There’s a cost, though. You can spread yourself so thin that you’re always starting from scratch. Knowing the names of twenty tools doesn’t help much when you can’t explain why the page is slow. Range still needs a few areas where you’ve done the difficult, repetitive work and built real judgment.",
+      "For me, the useful balance is having a strong base and being willing to cross into unfamiliar territory. Go deeper when the problem calls for it. Read the documentation. Ask someone who knows more. Being comfortable across disciplines should make it easier to recognise the limits of your knowledge.",
+      "AI can help with that unfamiliar territory. Give it the feature, intended users, and constraints, then ask: “Review this settings screen for usability and implementation issues. Explain each concern and suggest a way to check it.” Use the response to spot questions you missed, then try the interaction and read the relevant documentation. Ask follow-up questions until you can explain the trade-off yourself. That’s more useful than collecting an answer you can’t evaluate.",
+      "It can also be awkward to explain on a résumé. A finished product helps: someone can open it, use it, and see how the decisions fit together. The interface, the error states, the small details, the way it holds up after the first click.",
+      "I’m happy to specialise for a particular problem. I just want to stay curious enough to notice the problems around it, too.",
+    ],
+    aiGuidance: {
+      do: [
+        "Ask AI to explain unfamiliar choices and show a small example.",
+        "Check its claims against documentation and a working prototype.",
+      ],
+      avoid: [
+        "Mistaking a convincing explanation for expertise.",
+        "Accepting a decision you can’t explain or debug.",
+      ],
+    },
+    resources: [
+      {
+        title: "Frontend Design — Brad Frost",
+        href: "https://bradfrost.com/blog/post/frontend-design/",
+        description: "On the work that sits between visual design and frontend development.",
+      },
+      {
+        title: "Why specializing early doesn’t always mean career success — David Epstein",
+        href: "https://www.ted.com/talks/david_epstein_why_specializing_early_doesn_t_always_mean_career_success",
+        description: "A short talk about exploring different skills and finding where they fit.",
+      },
+      {
+        title: "Prompt engineering for GitHub Copilot — GitHub Docs",
+        href: "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+        description: "How to give an AI assistant useful context, ask specific questions, and check its answers.",
+      },
+    ],
   },
   {
     slug: "reading-an-unfamiliar-codebase",
@@ -1059,6 +1095,43 @@ export const notes = [
     tags: ["Codebases"],
     excerpt:
       "A repeatable path from cold repository to first meaningful change, without reading every file.",
+    body: [
+      "Opening an unfamiliar repository can feel like walking into somebody else’s workshop. Everything has a place. You just don’t know why yet. Reading files alphabetically is unlikely to help.",
+      "I’d start by getting the project running. Read the setup instructions, check the scripts and configuration, and use the thing for a few minutes. Pick one ordinary action: opening a page, changing a setting, submitting a form. Now there’s something concrete to trace.",
+      "Search for a label you can see on screen, a route, or a request URL. Follow that thread from the interface to the handler, through the data, and back to the result. Keep a small note of the files involved. You’re building a map of one working path, and that map gives the surrounding folders some meaning.",
+      "An AI coding assistant with access to the repository can help trace that path. Try: “Trace what happens when this form is submitted. Cite the files and functions involved. Mark anything you can’t confirm, and leave the code unchanged.” Open the references it gives you and run the flow yourself. If its explanation disagrees with what happens, bring back that specific mismatch. A polished summary can still describe a path the application never takes.",
+      "When a decision looks odd, check the history before fixing it. A commit message or nearby test may explain the constraint. It might be a workaround for a browser bug, an old API, or a case you haven’t encountered. Sometimes it really is unnecessary. It’s easier to tell after you’ve looked.",
+      "Next, test your understanding with a small, reversible change on a local branch. Change a label or add a temporary log. Run the relevant check. If the result surprises you, follow the surprise. That usually teaches more than another half hour of passive reading.",
+      "I’d leave the afternoon with a few notes: how to run the project, where the main flow starts, where its data comes from, and what still doesn’t make sense. Keep questions specific enough that another developer can answer them.",
+      "Some repositories won’t even build in an afternoon. Aim to understand one path well enough to make a careful change and explain it.",
+    ],
+    aiGuidance: {
+      do: [
+        "Trace one real flow; ask for files, functions, and uncertainties.",
+        "Run the flow and check the cited code yourself.",
+      ],
+      avoid: [
+        "Refactoring before you understand the existing behaviour.",
+        "Trusting architecture summaries without opening the source.",
+      ],
+    },
+    resources: [
+      {
+        title: "So you want to be a wizard — Julia Evans",
+        href: "https://jvns.ca/blog/so-you-want-to-be-a-wizard/",
+        description: "An encouraging guide to understanding systems through questions and experiments.",
+      },
+      {
+        title: "Navigating code on GitHub — GitHub Docs",
+        href: "https://docs.github.com/en/repositories/working-with-files/using-files/navigating-code-on-github",
+        description: "How to follow symbols, definitions, and references in a repository.",
+      },
+      {
+        title: "Best practices for Claude Code — Anthropic",
+        href: "https://code.claude.com/docs/en/best-practices",
+        description: "Working with repository context, clear task boundaries, and checks the assistant can run.",
+      },
+    ],
   },
   {
     slug: "what-pixelghost-taught-me-about-scope",
@@ -1068,6 +1141,43 @@ export const notes = [
     tags: ["Products", "Extensions"],
     excerpt:
       "Every feature I cut made the product easier to explain, and easier to finish.",
+    body: [
+      "A design can look close to the finished page and still feel wrong. The spacing is a little off. A heading wraps differently. You keep switching between the mockup and the browser, trying to hold the difference in your head. PixelGhost gives that comparison a place to happen: right on the page.",
+      "An overlay reveals a mismatch. A ruler measures it. A screenshot lets you show someone else. Each tool helps with the same review.",
+      "The difficult part is that plenty of other ideas sound useful too. A feature can be interesting, technically possible, and still make the product harder to finish. Every new control needs a sensible default, an explanation, and a way to recover when something goes wrong. Those jobs remain after the exciting part of building it is over.",
+      "The question I keep coming back to is whether an addition helps someone finish the review they’re already doing. Can they see the problem more clearly? Can they capture it with less effort? Will they know what to do without reading a page of instructions first? Those are more useful questions than whether another tool has the feature.",
+      "For planning, I’d give an AI assistant the current review workflow and a shortlist of ideas: “Which additions help someone finish this review? What extra controls, failure cases, and maintenance would each introduce? Suggest what can wait.” That gives you objections to examine before building. Check its assumptions against the actual product and feedback from people using it. An AI-generated priority list doesn’t establish that anyone needs a feature.",
+      "PixelGhost now does more than place an image over a webpage. It includes inspection, capture, and device previews. Keeping scope under control has to allow that kind of growth while keeping the everyday path easy to follow. Adding something shouldn’t make the basic comparison harder to reach.",
+      "There’s also a difference between cutting scope and leaving work half done. Keyboard controls, clear feedback, and predictable behaviour deserve time. I’d rather spend that time making an existing tool comfortable to use than add another option that needs explaining.",
+      "A promising idea can wait. Someone reviewing a page needs the current version to work.",
+    ],
+    aiGuidance: {
+      do: [
+        "Give AI the user’s task and a fixed list of ideas.",
+        "Ask what each addition costs to build, test, and maintain.",
+      ],
+      avoid: [
+        "Treating AI-generated enthusiasm as evidence of user demand.",
+        "Adding features just because the assistant can build them quickly.",
+      ],
+    },
+    resources: [
+      {
+        title: "Decide When to Stop — Shape Up",
+        href: "https://basecamp.com/shapeup/3.5-chapter-14",
+        description: "Practical questions for trimming scope while keeping the work useful and complete.",
+      },
+      {
+        title: "Extensions quality guidelines FAQ — Chrome for Developers",
+        href: "https://developer.chrome.com/docs/webstore/program-policies/quality-guidelines-faq",
+        description: "How a browser extension can support several related features around one clear purpose.",
+      },
+      {
+        title: "Prompt engineering for GitHub Copilot — GitHub Docs",
+        href: "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+        description: "Useful guidance for framing a planning question with a clear goal, constraints, and context.",
+      },
+    ],
   },
   {
     slug: "small-tools-beat-big-frameworks",
@@ -1077,6 +1187,43 @@ export const notes = [
     tags: ["Tools"],
     excerpt:
       "Notes on staying close to the platform and shipping faster because of it.",
+    body: [
+      "A small problem can turn into a large project surprisingly quickly. You need to move some data, add a panel, or automate a repetitive step. An hour later, you’re choosing a framework and deciding how plugins might work someday.",
+      "I like starting closer to the actual job. What goes in? What should come out? How often will this run, and who will maintain it? Those questions make it easier to tell whether a short script, a browser API, or a larger framework is worth using.",
+      "For a small interface, the browser already handles a lot: layout, focus, forms, links, and basic disclosure controls. It’s worth trying those pieces before building replacements. There will still be details to check, especially accessibility and browser support, but the starting point is often smaller than expected.",
+      "This is a useful constraint to give an AI coding assistant. Supply the runtime and sample inputs, then ask: “Build the smallest readable solution using built-in capabilities where practical. Explain any dependency. Include examples for normal, empty, and invalid input.” Read the result and run those examples against outputs you’ve checked yourself. If it introduces a plugin system or a generic service layer, ask which current requirement needs it before keeping it.",
+      "A tool with clear inputs and a few understandable steps is easier to inspect when it breaks. You can read it, fix it, and move on.",
+      "Small code can be a mess too. A few hundred lines of tangled shortcuts won’t become maintainable just because they have no dependencies. Clear names, sensible boundaries, and checks around important behaviour still matter. So does using an established library when the alternative is writing a fragile version yourself.",
+      "Frameworks earn their place when they solve work the project actually has. Shared conventions can be helpful for a team. Routing and state can become complicated enough to justify structure. I’m comfortable reaching for that structure once I can explain what it buys.",
+      "Until then, I’d rather keep the tool easy to understand. If I return to it six months later, I want to spend my time changing what it does, without first reconstructing the architecture I thought I might need.",
+    ],
+    aiGuidance: {
+      do: [
+        "Specify the runtime, inputs, expected outputs, and dependency limits.",
+        "Review the code and run examples with independently checked results.",
+      ],
+      avoid: [
+        "Accepting unexplained packages or abstractions for hypothetical needs.",
+        "Shipping generated code after testing only the happy path.",
+      ],
+    },
+    resources: [
+      {
+        title: "Yagni — Martin Fowler",
+        href: "https://martinfowler.com/bliki/Yagni.html",
+        description: "Why speculative features have a cost, and why simplifying still leaves room for good design.",
+      },
+      {
+        title: "Choose Boring Technology — Dan McKinley",
+        href: "https://mcfunley.com/choose-boring-technology",
+        description: "A useful way to weigh new tools against the attention and maintenance they require.",
+      },
+      {
+        title: "Best practices for Claude Code — Anthropic",
+        href: "https://code.claude.com/docs/en/best-practices",
+        description: "How to specify constraints and give a coding assistant concrete ways to verify its work.",
+      },
+    ],
   },
 ] as const;
 

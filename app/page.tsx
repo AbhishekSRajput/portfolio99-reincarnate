@@ -287,7 +287,7 @@ export default function Home() {
                   <span className="mono note-when">{note.date}</span>
                   <span className="note-main">
                     <span className="mono note-cat">
-                      {note.category} · <b>Note in progress</b>
+                      {note.category}
                     </span>
                     <span className="note-title">{note.title}</span>
                     <span className="note-excerpt">{note.excerpt}</span>

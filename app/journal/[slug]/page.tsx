@@ -15,10 +15,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const note = notes.find((n) => n.slug === slug);
   return note
     ? pageMetadata({
-        title: `${note.title} (draft) — CodeCube99`,
+        title: `${note.title} — CodeCube99`,
         description: note.excerpt,
         url: siteHref(`/journal/${note.slug}/`),
-        index: false,
       })
     : {};
 }
@@ -37,10 +36,43 @@ export default async function NotePage({ params }: Props) {
         </p>
         <h1 className="page-heading">{note.title}</h1>
         <p className="page-intro">{note.excerpt}</p>
-        <aside className="draft-notice">
-          <strong>A thought in progress.</strong>This is the starting point of a
-          longer piece. The full essay is still being written.
-        </aside>
+        <div className="article-body">
+          {note.body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <section className="article-ai-guidance" aria-labelledby="ai-guidance-title">
+          <h2 id="ai-guidance-title">Working with AI</h2>
+          <div className="article-guidance-groups">
+            <div>
+              <h3>Do</h3>
+              <ul>
+                {note.aiGuidance.do.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Avoid</h3>
+              <ul>
+                {note.aiGuidance.avoid.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section className="article-resources" aria-labelledby="resources-title">
+          <h2 id="resources-title">Further reading</h2>
+          <ul>
+            {note.resources.map((resource) => (
+              <li key={resource.href}>
+                <a href={resource.href}>{resource.title}</a>
+                <p>{resource.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
         <a
           className="text-link"
           href={`mailto:codecube99@gmail.com?subject=${encodeURIComponent(note.title)}`}

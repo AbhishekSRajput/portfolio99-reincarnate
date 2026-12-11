@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Notebook } from "@/components/notebook";
+import { notes } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { siteHref } from "@/lib/site-urls";
 export const metadata: Metadata = pageMetadata({
   title: "The notebook — CodeCube99",
   description:
-    "Work-in-progress notes on generalism, codebases, building products, and keeping things small.",
+    "Notes on generalism, codebases, building products, and keeping things small.",
   url: siteHref("/journal/"),
 });
 export default function JournalPage() {
@@ -21,7 +22,15 @@ export default function JournalPage() {
         A place for ideas that come out of making things. Notes on the work, the
         decisions, and what I’m figuring out along the way.
       </p>
-      <Notebook />
+      <Notebook
+        notes={notes.map(({ slug, title, date, category, tags }) => ({
+          slug,
+          title,
+          date,
+          category,
+          tags,
+        }))}
+      />
     </main>
   );
 }
