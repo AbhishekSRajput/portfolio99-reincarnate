@@ -43,19 +43,19 @@ complete navigation and hostname-dependent theme behavior locally.
 
 - Original three-dimensional cube with assemble/explode controls and pointer response.
 - Two product pages with interactive concept illustrations, authentic installation links, and the supplied PixelGhost logo.
-- A filterable notebook with four clearly marked draft excerpts.
+- A filterable notebook with four complete articles and relevant further-reading links.
 - Product homes built on one template from the public product docs and store assets, a PixelGhost tools guide, and support (via GitHub Issues), privacy, and third-party notice pages for both extensions, plus a custom 404.
 - Persistent light/dark and motion settings, reduced-motion support, responsive layouts, and keyboard focus states.
-- Static export verification for HTML landmarks, generated routes, local and canonical product links, assets, draft metadata, and host routing.
-- Separate robots files and canonical sitemaps for the portfolio and PixelGhost domains; unfinished notebook details stay out of search discovery.
+- Static export verification for HTML landmarks, generated routes, local and canonical product links, assets, article content and metadata, and host routing.
+- Separate robots files and canonical sitemaps for the portfolio and PixelGhost domains; completed notebook articles are included in search discovery.
 - Page-specific canonical, Open Graph, and Twitter card metadata; separate 1200 × 630 PNG link previews for the portfolio, PixelGhost, and YouScroll; factual structured data on their homepages.
 
 ## Content and provenance
 
 `lib/content.ts` is the source of portfolio text. Product facts, contact links,
 notebook excerpts, and the PixelGhost mark come from `claude-design-99.zip`.
-The archive’s missing résumé and unfinished essay bodies are not presented as
-completed content. Product mockups are original interactive illustrations, not
+The notebook bodies and further-reading links were added at the author’s request;
+they are not attributed to the original archive. No résumé is invented. Product mockups are original interactive illustrations, not
 screenshots or embedded extensions. No analytics, contact backend, or runtime
 external service is required by the portfolio.
 
@@ -85,9 +85,9 @@ on the portfolio and previews; those paths redirect to the short URLs only on
 the product's own subdomain. No middleware or Next.js server is required.
 
 Each host serves its own `/robots.txt` and `/sitemap.xml`. The portfolio sitemap
-lists its homepage and notebook directory; PixelGhost's lists its homepage and
+lists its homepage, notebook directory, and four completed articles; PixelGhost's lists its homepage and
 four documentation pages; YouScroll's lists its homepage and six documentation
-pages. Draft notebook details and YouScroll's `/thanks/` retain
+pages. YouScroll's `/thanks/` and both product uninstall pages retain
 `noindex, follow` and are omitted from every sitemap. Crawling remains allowed
 so search engines can read those directives and each page's canonical URL. The
 one exception is YouScroll's checkout: `/pay/` is disallowed in its robots.txt
