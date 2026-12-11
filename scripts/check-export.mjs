@@ -57,6 +57,13 @@ const documents = new Map(
     htmlFiles.map(async (file) => [file, await readFile(file, "utf8")]),
   ),
 );
+const journalIndex = documents.get(join(root, "journal", "index.html"));
+assert(journalIndex, "Notebook index must be exported");
+const journalPaths = [...new Set(
+  [...journalIndex.matchAll(/<a\b[^>]*href="(\/journal\/[^"?#]+)"/g)]
+    .map(([, path]) => path.replace(/\/?$/, "/")),
+)];
+assert(journalPaths.length > 0, "Notebook must link to its completed articles");
 async function resolveDestination(url) {
   for (let redirects = 0; redirects < 5; redirects++) {
     const result = await resolveExportRequest(url.pathname + url.search, url.host, root);
@@ -148,21 +155,22 @@ for (const [file, html] of documents) {
     label.startsWith("journal" + sep) &&
     label !== join("journal", "index.html")
   ) {
-    assert.match(
-      html,
-      /noindex/,
-      label + ": incomplete writing must not be indexed",
-    );
-    assert.match(
-      html,
-      /A thought in progress/,
-      label + ": draft status required",
-    );
+    const body = html.match(/<div class="article-body">([\s\S]*?)<\/div>/)?.[1];
+    assert(body, label + ": article body must be server rendered");
+    assert((body.match(/<p>/g) ?? []).length >= 2, label + ": article needs complete paragraphs");
+    assert.doesNotMatch(body, /<p>\s*<\/p>/, label + ": article paragraphs must not be empty");
+    const resources = html.match(/<section class="article-resources"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert(resources, label + ": further reading must be server rendered");
+    assert((resources.match(/<a href="https:\/\//g) ?? []).length >= 2, label + ": article needs at least two resource links");
+    assert.doesNotMatch(html, /A thought in progress|\(draft\)/, label + ": completed articles must not retain draft labels");
+  }
+
+  if (exportPath === "/" || exportPath === "/journal/") {
+    assert.doesNotMatch(html, /Note in progress|IN PROGRESS|notes? in progress/, label + ": notebook listings must not retain draft labels");
   }
 
   const isNotFound = ["/404.html", "/404/", "/_not-found/"].includes(exportPath);
-  const isDraft = exportPath.startsWith("/journal/") && exportPath !== "/journal/";
-  const expectNoindex = isDraft || noindexPages.has(exportPath);
+  const expectNoindex = noindexPages.has(exportPath);
   if (isNotFound) {
     assert.match(metadataValue(html, "robots", label), /\bnoindex\b/, `${label}: error pages must not be indexed`);
     continue;
@@ -302,7 +310,7 @@ try {
   assert.match(config.buildCommand, /pnpm check:export/, "Deployment must validate its export");
 
   const sitemapPaths = new Map([
-    [portfolioHost, ["/", "/journal/"]],
+    [portfolioHost, ["/", "/journal/", ...journalPaths]],
     ...Object.values(productHosts).map(({ host, sitemap }) => [
       host,
       sitemap.map((page) => (page ? `/${page}/` : "/")),
@@ -328,7 +336,7 @@ try {
     for (const url of urls) {
       const html = canonicalDocuments.get(url);
       assert(html, `${url}: sitemap URL must identify an exported canonical page`);
-      assert(!metadataValue(html, "robots", url).split(/\s*,\s*/).includes("noindex"), `${url}: sitemap must not contain noindex drafts`);
+      assert(!metadataValue(html, "robots", url).split(/\s*,\s*/).includes("noindex"), `${url}: sitemap must not contain noindex pages`);
     }
     const sitemapHead = await get("/sitemap.xml", host, "HEAD");
     assert.equal(sitemapHead.status, 200);
@@ -434,5 +442,5 @@ try {
   await new Promise((resolveClose, reject) => server.close((error) => error ? reject(error) : resolveClose()));
 }
 console.log(
-  `Export verified: ${htmlFiles.length} HTML documents, ${checkedLinks} first-party links/assets, ${checkedMetadata} SEO/share metadata sets, ${1 + Object.keys(productHosts).length} structured data graphs, ${shareImages.size} PNG previews, ${1 + Object.keys(productHosts).length} robots/sitemaps, ${checkedRequests} HTTP routing checks, draft and noindex metadata, canonical URLs, and product destinations.`,
+  `Export verified: ${htmlFiles.length} HTML documents, ${checkedLinks} first-party links/assets, ${checkedMetadata} SEO/share metadata sets, ${1 + Object.keys(productHosts).length} structured data graphs, ${shareImages.size} PNG previews, ${1 + Object.keys(productHosts).length} robots/sitemaps, ${checkedRequests} HTTP routing checks, completed journal articles and resource links, noindex metadata, canonical URLs, and product destinations.`,
 );

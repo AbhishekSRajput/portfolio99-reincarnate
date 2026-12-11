@@ -1,14 +1,19 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { notes } from "@/lib/content";
+import type { notes } from "@/lib/content";
 import { Arrow } from "./icons";
 
-const filters = [
-  "All notes",
-  ...new Set(notes.flatMap((note) => [...note.tags])),
-];
-export function Notebook() {
+type NoteSummary = Pick<
+  (typeof notes)[number],
+  "slug" | "title" | "date" | "category" | "tags"
+>;
+
+export function Notebook({ notes }: { notes: readonly NoteSummary[] }) {
+  const filters = [
+    "All notes",
+    ...new Set(notes.flatMap((note) => [...note.tags])),
+  ];
   const [filter, setFilter] = useState("All notes");
   const visible = notes.filter(
     (note) =>
@@ -34,7 +39,7 @@ export function Notebook() {
         ))}
       </div>
       <p className="filter-status" role="status">
-        {visible.length} {visible.length === 1 ? "note" : "notes"} in progress
+        {visible.length} {visible.length === 1 ? "note" : "notes"}
       </p>
       <div className="journal-list">
         {visible.map((note) => (
@@ -46,7 +51,7 @@ export function Notebook() {
             <span className="note-number mono">0{notes.indexOf(note) + 1}</span>
             <div>
               <p className="eyebrow">
-                {note.category} <span>· IN PROGRESS</span>
+                {note.category}
               </p>
               <h2
                 style={{ fontSize: "1.3rem", fontWeight: 450, lineHeight: 1.4 }}

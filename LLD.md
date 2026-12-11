@@ -22,7 +22,7 @@ This document describes the implementation contracts behind the architecture in 
 | `components/youscroll-help.tsx` | Server-rendered support and uninstall pages using shared product content, real email/GitHub actions and native disclosures |
 | `app/products/youscroll/privacy/page.tsx`  | Full supplied YouScroll policy with section navigation                                                   |
 | `app/journal/page.tsx`                     | Notebook introduction and filtered list composition                                                    |
-| `app/journal/[slug]/page.tsx`              | Note lookup, static parameters, metadata, excerpt, and draft status                                    |
+| `app/journal/[slug]/page.tsx`              | Note lookup, static parameters, metadata, article body, and further reading                                    |
 | `app/not-found.tsx`                        | Branded missing-route page and recovery navigation                                                     |
 | `app/robots.ts`, `app/sitemap.ts`           | Build-time portfolio crawler rules and canonical URL sitemap                                           |
 | `app/products/pixelghost/robots.txt/route.ts`, `app/products/pixelghost/sitemap.ts` | Build-time PixelGhost discovery files selected by host routing                       |
@@ -60,7 +60,7 @@ This document describes the implementation contracts behind the architecture in 
 | `scripts/check-export.mjs`                 | Export validation contract described below                                                             |
 | `scripts/serve.mjs`                        | Local HTTP preview of the static output, including host-specific routing                                |
 
-`Notebook` is a client component composed by the notebook page. Keep its filtered list and selected-tag state together; route modules should not duplicate filtering logic.
+`Notebook` is a client component composed by the notebook page. The server passes only each note’s slug, title, date, category, and tags; full article bodies and resource descriptions stay outside the filtering client bundle. Keep the filtered list and selected-tag state together; route modules should not duplicate filtering logic.
 
 ## Content contracts
 
@@ -71,12 +71,14 @@ This document describes the implementation contracts behind the architecture in 
 | `profile`       | `brand`, `displayName`, `tagline`, `description`, `email`, `github`: shared public identity, metadata copy, and destination values               |
 | Product         | `slug`, `name`, `year`, `category`, `description`, `tagline`, `detail`, `tags`, `visualCaption`, `storeUrl`, nullable `sourceUrl`, `features` |
 | Product feature | `title`, `description`: plain-language product capability                                                                                     |
-| Note            | `slug`, `title`, `date`, `category`, `tags`, `excerpt`: supplied draft metadata and preview                                                   |
+| Note            | `slug`, `title`, `date`, `category`, `tags`, `excerpt`, `body` (paragraph strings), `aiGuidance` (`do`, `avoid` string arrays), `resources` (`title`, `href`, `description`): complete journal content                                                   |
 | Trait           | `number`, `title`, `symbol`, `description`: ordered approach statements                                                                       |
 
 Slugs are unique within their collection and use lowercase hyphen-separated URL segments. Slugs are public addresses; renaming one is a route migration, not a harmless copy edit. A `null` source URL means no source action is rendered. Never replace it with `#`, an invented repository, or a disabled-looking link that still navigates.
 
-Dates are editorial display strings, not timestamps used for sorting or publication status. Current notes remain drafts regardless of their displayed month. Promoting a draft requires author-approved complete content and an intentional rendering/data-model change; removing its label alone is insufficient.
+Dates are editorial display strings, not timestamps used for sorting or publication status. All current notes have complete bodies and verified further-reading links written at the author’s request. Preserve the supplied display dates; do not turn them into invented publication timestamps. Add future notes only with complete content and real destinations.
+
+Each note’s `aiGuidance` contains two practical suggestions and two cautions specific to its topic. The detail page renders them as semantic lists under “Working with AI”, before “Further reading”. The groups use two columns on wider screens and stack at the existing 767px mobile breakpoint; all guidance remains server-rendered.
 
 Product demos contain authored sample UI, comment text, and measurements. Keep the visible concept label. Demo changes must not be described as changes to the installed browser extension.
 
@@ -122,7 +124,7 @@ export default async function Page({
 }
 ```
 
-The notebook route follows the same contract with `notes`. The illustration above omits imports and rendering; it defines the required behavior rather than a second implementation. Route metadata must use the same lookup and await the same promised `params`. Draft detail metadata sets `robots: { index: false, follow: true }`. Unknown content must not produce a successful empty page or silently fall back to the first item.
+The notebook route follows the same contract with `notes`. The illustration above omits imports and rendering; it defines the required behavior rather than a second implementation. Route metadata must use the same lookup and await the same promised `params`. Completed article metadata sets `robots: { index: true, follow: true }`. Unknown content must not produce a successful empty page or silently fall back to the first item.
 
 Current product slugs are `pixelghost` and `youscroll`. Current notebook slugs are:
 
@@ -158,7 +160,7 @@ Static export excludes runtime server actions, request-dependent route handlers,
 
 PixelGhost's homepage `generateMetadata()` adds the owner's supplied public Google token through `verification.google`. Next emits it in the exported document's `<head>`, which the PixelGhost host serves at `/`. Keep this tag after verification succeeds. The token is scoped to the PixelGhost homepage metadata; verification against the live domain still requires deployment and Google's Verify action.
 
-The root layout sets `metadataBase` to the portfolio origin. Each content route calls `pageMetadata()` or `productMetadata()` from `lib/seo.ts` to emit an explicit absolute canonical URL, page-specific title and description, complete Open Graph metadata, and a Twitter `summary_large_image` card. Explicit metadata avoids inheriting the portfolio homepage's identity on product or notebook pages. Canonical URLs use the shared origin and navigation helpers, including PixelGhost's short paths. Draft notebook details set `noindex, follow` in both robots and Googlebot metadata; the exported 404 is also `noindex`.
+The root layout sets `metadataBase` to the portfolio origin. Each content route calls `pageMetadata()` or `productMetadata()` from `lib/seo.ts` to emit an explicit absolute canonical URL, page-specific title and description, complete Open Graph metadata, and a Twitter `summary_large_image` card. Explicit metadata avoids inheriting the portfolio homepage's identity on product or notebook pages. Canonical URLs use the shared origin and navigation helpers, including PixelGhost's short paths. Completed notebook details set `index, follow` in both robots and Googlebot metadata; the exported 404 remains `noindex`.
 
 `shareImage()` selects absolute PNG URLs and image metadata (1200 × 630, MIME type, and descriptive alt text). Portfolio and notebook pages use `https://www.codecube99.com/share/portfolio.png`; PixelGhost pages use `https://pixelghost.codecube99.com/share/pixelghost.png`; YouScroll pages use `https://youscroll.codecube99.com/share/youscroll.png`. All three `app/share/…/route.tsx` handlers declare `force-static` and call `createSocialImage()` from `components/social-image.tsx`. That server-only renderer uses `next/og`’s `ImageResponse`, the built-in font, site artwork, and local supplied logos to produce PNG files during the build. Its YouScroll branch embeds `/products/youscroll/play-pals.png`, the coral/violet identity and the shared release badge, keeping preview status in the share image. It requires no image-generation service or production runtime.
 
@@ -166,9 +168,9 @@ The portfolio and product homes render JSON-LD through the server component `Str
 
 `app/robots.ts` and `app/sitemap.ts` emit the portfolio's root discovery files. PixelGhost uses a nested sitemap metadata route and a static `GET` handler for its robots text. All four declare `dynamic = "force-static"`, produce files during `next build`, and read no request state. Vercel maps PixelGhost's root discovery URLs to these product files before filesystem handling. The preview follows that same rule and serves `.xml` as `application/xml`.
 
-`sitemapEntries(origin)` in `lib/site-discovery.ts` combines the portfolio homepage and notebook directory with each product's homepage and `productGuides[slug].docs.items`, resolves them through `siteHref()`/`productHref()`, deduplicates them, and filters to the supplied canonical origin. The portfolio receives six URLs; PixelGhost receives five. A new product or documentation destination enters its owning host's sitemap from that shared content. Notebook detail routes are deliberately excluded while they are drafts. No `lastModified`, `changeFrequency`, or `priority` values are inferred from builds or editorial display dates.
+`sitemapEntries(origin)` in `lib/site-discovery.ts` combines the portfolio homepage, notebook directory, and all completed note routes with each product's homepage and `productGuides[slug].docs.items`, resolves them through `siteHref()`/`productHref()`, deduplicates them, and filters to the supplied canonical origin. The portfolio receives six URLs; PixelGhost receives five. A new product or documentation destination enters its owning host's sitemap from that shared content. Notebook detail routes are derived from the shared `notes` collection. No `lastModified`, `changeFrequency`, or `priority` values are inferred from builds or editorial display dates.
 
-Both robots files allow crawling and advertise only their own host's absolute sitemap URL. Do not block draft paths in robots.txt: their `noindex, follow` page metadata must be readable by crawlers. Existing alternate-host and prefixed product routes remain available, with canonical metadata identifying their owning URL. Search Console verification, sitemap submission, and search-engine indexing happen outside the static build.
+All three robots files allow crawling and advertise only their own host's absolute sitemap URL. Do not block deliberately unlisted product paths in robots.txt: their `noindex, follow` page metadata must be readable by crawlers. Existing alternate-host and prefixed product routes remain available, with canonical metadata identifying their owning URL. Search Console verification, sitemap submission, and search-engine indexing happen outside the static build.
 
 ## Shared shell state
 
@@ -262,11 +264,11 @@ pnpm build
 node scripts/check-export.mjs
 ```
 
-The supported development baseline is Node `24.20.0` and pnpm `12.3.4`. `pnpm check:export` is an alias for `node scripts/check-export.mjs`. The checker uses Node built-ins and inspects exported HTML. It verifies at least 16 documents; one `h1`, a title, and the skip target per document; no starter title; existing local anchor, link, script, and image destinations; draft notices and noindex metadata; both product pages with Chrome Web Store links and feature chapters (`#how-it-works`); privacy, support and notices routes for both products (and PixelGhost's guide) with links from the product home; and support pages that lead to a GitHub Issues URL. Failures exit nonzero.
+The supported development baseline is Node `24.20.0` and pnpm `12.3.4`. `pnpm check:export` is an alias for `node scripts/check-export.mjs`. The checker uses Node built-ins and inspects exported HTML. It verifies at least 16 documents; one `h1`, a title, and the skip target per document; no starter title; existing local anchor, link, script, and image destinations; server-rendered article paragraphs, further-reading links, and indexing metadata; both product pages with Chrome Web Store links and feature chapters (`#how-it-works`); privacy, support and notices routes for both products (and PixelGhost's guide) with links from the product home; and support pages that lead to a GitHub Issues URL. Failures exit nonzero.
 
 Local references and first-party canonical URLs are resolved against `out/`; Each product host's short URLs map to their exported product documents. Traversal outside the export is rejected, query strings are excluded from file lookup, and document fragments are checked against destination IDs. Third-party HTTP(S), email, data, and telephone destinations are skipped. The checker also verifies every product host's canonical URLs (`productHosts` in the script), that YouScroll's `/thanks/` and both products’ `/uninstall/` pages stay `noindex` and out of the sitemap, that the thank-you page contains no anchors or navigation, and exercises local HTTP host routing: all roots, documentation, legacy and trailing-slash redirects, query strings, unknown hosts and paths, GET/HEAD, and shared assets. These checks do not validate external availability, parse every possible CSS/HTML asset reference, or establish visual accessibility.
 
-SEO validation checks page canonicals, matching Open Graph/Twitter metadata, robots directives, homepage JSON-LD, host-specific robots/sitemap responses, and exclusion of drafts from sitemap URLs. It fetches all three share images through the local host routing and checks their PNG signature, MIME type, and 1200 × 630 dimensions. Inspect the image artwork visually as well. After deployment, verify the public URLs, submit the sitemaps for the verified search property, and request recrawls or social-preview cache refreshes where supported. Local checks cannot verify live indexing, search rankings, or a sharing platform's cached card.
+SEO validation checks page canonicals, matching Open Graph/Twitter metadata, robots directives, homepage JSON-LD, host-specific robots/sitemap responses, inclusion of completed articles in the portfolio sitemap, and exclusion of deliberately noindex pages. It fetches all three share images through the local host routing and checks their PNG signature, MIME type, and 1200 × 630 dimensions. Inspect the image artwork visually as well. After deployment, verify the public URLs, submit the sitemaps for the verified search property, and request recrawls or social-preview cache refreshes where supported. Local checks cannot verify live indexing, search rankings, or a sharing platform's cached card.
 
 For a YouScroll redesign, also check that no price appears before `paid-live`; at `paid-live`, check monthly/yearly selection with keyboard and pointer, displayed yearly total and savings; the visible Preview label, release-stage action derivation, no microphone/network behavior from the demonstration, and consistent Free/Pro/trial copy across home, pricing and policies. Reconcile privacy changes with supplied public product documentation; do not invent legal commitments or turn a local demo into a launch claim.
 
