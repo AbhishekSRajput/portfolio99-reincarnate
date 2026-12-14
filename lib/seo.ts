@@ -67,6 +67,20 @@ export function pageMetadata({
       description,
       images: [{ url: preview.url, alt: preview.alt }],
     },
+    // YouScroll's pages show the extension's own icon, in search results too;
+    // every other page keeps the root layout's CodeCube99 cube.
+    ...(image === "youscroll"
+      ? {
+          icons: {
+            icon: [
+              { url: "/products/youscroll/favicon-32.png", sizes: "32x32", type: "image/png" },
+              { url: "/products/youscroll/favicon-48.png", sizes: "48x48", type: "image/png" },
+              { url: "/products/youscroll/brand-mark.png", sizes: "128x128", type: "image/png" },
+            ],
+            apple: [{ url: "/products/youscroll/brand-mark.png", sizes: "128x128", type: "image/png" }],
+          },
+        }
+      : {}),
     robots: {
       index,
       follow: true,
