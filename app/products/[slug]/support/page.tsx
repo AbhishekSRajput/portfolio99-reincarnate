@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { productMetadata } from "@/lib/seo";
+import { StructuredData } from "@/components/structured-data";
+import { productMetadata, productPageStructuredData } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { productEmail, projects, productGuides } from "@/lib/content";
 import { Arrow, GithubMark } from "@/components/icons";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return productMetadata(
     product.slug,
     "support",
-    `${product.name} support`,
+    `${product.name} Support: Fix Issues & Report Bugs`,
     `Get help with ${product.name}: search known issues, report a bug or suggest an improvement on GitHub, and see what to include.`,
   );
 }
@@ -32,12 +33,14 @@ export default async function SupportPage({ params }: Props) {
   const { slug } = await params;
   const product = projects.find((entry) => entry.slug === slug);
   if (!product) notFound();
-  if (product.slug === "youscroll") return <YouScrollSupport />;
+  const structuredData = productPageStructuredData(product.slug, "support", "Support", String((await generateMetadata({ params })).description));
+  if (product.slug === "youscroll") return <><StructuredData data={structuredData} /><YouScrollSupport /></>;
   const { support } = productGuides[product.slug];
   const { repo } = support;
 
   return (
     <>
+      <StructuredData data={structuredData} />
       <ProductBar slug={product.slug} current="support" />
       <main id="main-content" className={`pp pp-${product.slug}`}>
         <DocIntro

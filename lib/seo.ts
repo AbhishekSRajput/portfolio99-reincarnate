@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { profile, projects } from "@/lib/content";
 import { PORTFOLIO_ORIGIN, productHref, productOrigin, siteHref } from "@/lib/site-urls";
+import { youScrollMarketing } from "@/lib/youscroll-marketing";
 
 type ProductSlug = (typeof projects)[number]["slug"];
 type ImageKind = "portfolio" | ProductSlug;
@@ -25,7 +26,7 @@ export function shareImage(kind: ImageKind = "portfolio") {
  */
 export function productHomeTitle(product: (typeof projects)[number]) {
   return product.slug === "youscroll"
-    ? "YouScroll — Watch party extension for Netflix, YouTube & more"
+    ? "YouScroll: Watch Party Extension for Netflix, YouTube & More"
     : `${product.name} — ${product.tagline}`;
 }
 
@@ -112,8 +113,78 @@ export function portfolioStructuredData() {
   };
 }
 
+/** The maker behind every product: CodeCube99, from the shared profile. */
+const organization = {
+  "@type": "Organization",
+  "@id": `${PORTFOLIO_ORIGIN}/#organization`,
+  name: profile.displayName,
+  alternateName: profile.brand,
+  url: siteHref("/"),
+  sameAs: [profile.github],
+};
+
+/** Product homes' WebSite node, so inner pages can point at the same identifier. */
+function productWebsite(slug: string) {
+  const url = productHref(slug);
+  return { "@type": "WebSite", "@id": `${url}#website`, url };
+}
+
+/** Only the prices the site already publishes, and only once Pro is on sale. */
+function productOffers(slug: string) {
+  if (slug !== "youscroll" || !youScrollMarketing.release.paidAvailable) return undefined;
+  const { prices } = youScrollMarketing;
+  const url = productHref("youscroll", "pricing");
+  const pro = (name: string, price: number, unitCode: "MON" | "ANN") => ({
+    "@type": "Offer",
+    name,
+    url,
+    price: price.toFixed(2),
+    priceCurrency: "USD",
+    priceSpecification: { "@type": "UnitPriceSpecification", price: price.toFixed(2), priceCurrency: "USD", unitCode },
+  });
+  return [
+    { "@type": "Offer", name: "YouScroll Free", url, price: "0", priceCurrency: "USD" },
+    pro("YouScroll Pro, monthly", prices.monthly, "MON"),
+    pro("YouScroll Pro, yearly", prices.yearly, "ANN"),
+  ];
+}
+
+/** WebPage and breadcrumb for a product page other than its home. */
+export function productPageStructuredData(slug: (typeof projects)[number]["slug"], page: string, name: string, description: string) {
+  const product = projects.find((entry) => entry.slug === slug)!;
+  const home = productHref(slug);
+  const url = productHref(slug, page);
+  const website = productOrigin(slug) !== null ? productWebsite(slug) : portfolioWebsite;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name,
+        description,
+        inLanguage: "en",
+        isPartOf: { "@id": website["@id"] },
+        about: { "@id": `${home}#software` },
+        publisher: { "@id": organization["@id"] },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: product.name, item: home },
+          { "@type": "ListItem", position: 2, name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
 export function productStructuredData(product: (typeof projects)[number]) {
   const url = productHref(product.slug);
+  const offers = productOffers(product.slug);
   // A product on its own host is its own website; others belong to the portfolio.
   const website = productOrigin(product.slug) !== null
     ? {
@@ -128,7 +199,8 @@ export function productStructuredData(product: (typeof projects)[number]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      website,
+      { ...website, publisher: { "@id": organization["@id"] } },
+      organization,
       {
         "@type": "WebPage",
         "@id": `${url}#webpage`,
@@ -137,6 +209,7 @@ export function productStructuredData(product: (typeof projects)[number]) {
         description: product.description,
         isPartOf: { "@id": website["@id"] },
         mainEntity: { "@id": `${url}#software` },
+        publisher: { "@id": organization["@id"] },
       },
       {
         "@type": "SoftwareApplication",
@@ -146,8 +219,11 @@ export function productStructuredData(product: (typeof projects)[number]) {
         url,
         image: shareImage(product.slug).url,
         applicationCategory: "BrowserApplication",
+        operatingSystem: "Chrome, Microsoft Edge",
         installUrl: product.storeUrl,
         softwareHelp: { "@type": "WebPage", url: productHref(product.slug, "support") },
+        publisher: { "@id": organization["@id"] },
+        ...(offers ? { offers } : {}),
       },
     ],
   };

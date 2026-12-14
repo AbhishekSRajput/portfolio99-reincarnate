@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ProductBar } from "@/components/product-ui";
 import { productEmail } from "@/lib/content";
-import { productMetadata } from "@/lib/seo";
+import { StructuredData } from "@/components/structured-data";
+import { productMetadata, productPageStructuredData } from "@/lib/seo";
 import { youScrollMarketing as marketing } from "@/lib/youscroll-marketing";
 import { youScrollService, youScrollServices, type YouScrollServiceId } from "@/lib/youscroll-services";
 import { productHref } from "@/lib/site-urls";
@@ -12,12 +13,7 @@ const { release, prices, capacity, trialDays } = marketing;
 
 export function serviceMetadata(id: YouScrollServiceId): Metadata {
   const service = youScrollService(id);
-  return productMetadata(
-    "youscroll",
-    service.slug,
-    service.title,
-    `Host a ${service.name} watch party free with YouScroll: synced playback, chat and reactions for ${capacity.free}, or ${capacity.pro} with voice on Pro. A Chrome extension.`,
-  );
+  return productMetadata("youscroll", service.slug, service.title, service.description);
 }
 
 /** A server-rendered "<service> watch party" page; every service shares this layout. */
@@ -37,6 +33,7 @@ export function YouScrollServicePage({ id }: { id: YouScrollServiceId }) {
     },
   ];
   const faqs = [
+    ...service.faqs,
     {
       question: `Is a ${service.name} watch party free?`,
       answer: `Yes. Hosting a room of ${capacity.free}, you included, is free, and so is joining one. Pro adds rooms of ${capacity.pro} and voice, and every account gets ${trialDays} days of Pro when it first signs in, with no card.`,
@@ -50,8 +47,15 @@ export function YouScrollServicePage({ id }: { id: YouScrollServiceId }) {
         }]),
     {
       question: "Does it work on phones or TVs?",
-      answer: "No. YouScroll is a Chrome extension, so everyone watches in Chrome on a computer.",
+      answer: "No. YouScroll is a browser extension, so everyone watches in Chrome or Microsoft Edge on a computer.",
     },
+    // The extension's popup has per-site switches only for the streaming services.
+    ...(id === "youtube"
+      ? []
+      : [{
+          question: `Can I turn YouScroll off on ${service.name}?`,
+          answer: `Yes. The extension popup has separate switches for each streaming service, and for Social and Play on it. Turning Social off on ${service.name} leaves that tab’s party and call; a disabled site shows neither widget.`,
+        }]),
     {
       question: "What if my friends are on a different service?",
       answer: "Each party runs on one service. When a party is on another service, YouScroll offers Open, which takes you there to watch with your own access.",
@@ -60,6 +64,7 @@ export function YouScrollServicePage({ id }: { id: YouScrollServiceId }) {
 
   return (
     <>
+      <StructuredData data={productPageStructuredData("youscroll", service.slug, `${service.name} watch party`, service.description)} />
       <ProductBar slug="youscroll" current={service.slug} />
       <main id="main-content" className="ys-page ys-pricing-page">
         <header className="ys-pricing-hero ys-pricing-wrap">
