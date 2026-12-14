@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { productEmail } from "@/lib/content";
-import { productMetadata } from "@/lib/seo";
+import { StructuredData } from "@/components/structured-data";
+import { productMetadata, productPageStructuredData } from "@/lib/seo";
 import { youScrollMarketing } from "@/lib/youscroll-marketing";
 import { ProductLink } from "@/components/product-link";
 import { DocIntro, DocSection, ProductBar, Toc } from "@/components/product-ui";
@@ -32,6 +33,7 @@ export default function RefundsPage() {
   const mail = `mailto:${productEmail.youscroll}?subject=${encodeURIComponent("YouScroll billing")}`;
   return (
     <>
+      <StructuredData data={productPageStructuredData("youscroll", "refunds", "Refund policy", String(metadata.description))} />
       <ProductBar slug="youscroll" current="refunds" />
       <main id="main-content" className="pp pp-youscroll">
         <DocIntro

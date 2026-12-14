@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { productEmail, productGuides } from "@/lib/content";
-import { productMetadata } from "@/lib/seo";
+import { StructuredData } from "@/components/structured-data";
+import { productMetadata, productPageStructuredData } from "@/lib/seo";
 import { ProductLink } from "@/components/product-link";
 import { DocIntro, DocSection, ProductBar, Toc } from "@/components/product-ui";
 
@@ -46,6 +47,7 @@ const issuesUrl = productGuides.youscroll.support.repo.issuesUrl;
 export default function PrivacyPage() {
   return (
     <>
+      <StructuredData data={productPageStructuredData("youscroll", "privacy", "Privacy policy", String(metadata.description))} />
       <ProductBar slug="youscroll" current="privacy" />
       <main id="main-content" className="pp pp-youscroll">
         <DocIntro

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { productMetadata } from "@/lib/seo";
+import { StructuredData } from "@/components/structured-data";
+import { productMetadata, productPageStructuredData } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { projects, productGuides } from "@/lib/content";
 import { ActionLink, DocIntro, ProductBar } from "@/components/product-ui";
@@ -32,6 +33,7 @@ export default async function NoticesPage({ params }: Props) {
 
   return (
     <>
+      <StructuredData data={productPageStructuredData(product.slug, "notices", "Third-party notices", String((await generateMetadata({ params })).description))} />
       <ProductBar slug={product.slug} current="notices" />
       <main id="main-content" className={`pp pp-${product.slug}`}>
         <DocIntro

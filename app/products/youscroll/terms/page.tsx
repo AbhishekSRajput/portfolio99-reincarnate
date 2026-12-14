@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { productEmail, profile } from "@/lib/content";
-import { productMetadata } from "@/lib/seo";
+import { StructuredData } from "@/components/structured-data";
+import { productMetadata, productPageStructuredData } from "@/lib/seo";
 import { youScrollMarketing } from "@/lib/youscroll-marketing";
 import { ProductLink } from "@/components/product-link";
 import { DocIntro, DocSection, ProductBar, Toc } from "@/components/product-ui";
@@ -46,6 +47,7 @@ const title = (id: SectionId) => sections.find((section) => section.id === id)!.
 export default function TermsPage() {
   return (
     <>
+      <StructuredData data={productPageStructuredData("youscroll", "terms", "Terms of service", String(metadata.description))} />
       <ProductBar slug="youscroll" current="terms" />
       <main id="main-content" className="pp pp-youscroll">
         <DocIntro

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ProductBar } from "@/components/product-ui";
 import { productEmail } from "@/lib/content";
-import { productMetadata } from "@/lib/seo";
+import { StructuredData } from "@/components/structured-data";
+import { productMetadata, productPageStructuredData } from "@/lib/seo";
 import { youScrollMarketing as marketing } from "@/lib/youscroll-marketing";
 import "../../youscroll-pricing.css";
 import "../../youscroll-compare.css";
@@ -91,7 +92,7 @@ const comparisons = [
     feature: "Where it runs",
     detail: "Browsers and devices",
     teleparty: "Chrome, Edge and Opera, plus an Android beta app",
-    youscroll: "Chrome",
+    youscroll: "Chrome and Microsoft Edge",
   },
 ] as const;
 
@@ -113,7 +114,7 @@ const picks = [
         ? `you watch ${joinNames(telepartyOnly, "or")}, which YouScroll doesn’t support yet`
         : "you watch a service YouScroll doesn’t support",
       `your party is bigger than ${capacity.pro} people`,
-      "someone is joining from Edge, Opera or an Android phone",
+      "someone is joining from Opera or an Android phone",
     ],
   },
 ] as const;
@@ -140,6 +141,7 @@ const faqs = [
 export default function TelepartyAlternativePage() {
   return (
     <>
+      <StructuredData data={productPageStructuredData("youscroll", "teleparty-alternative", "Teleparty alternative", String(metadata.description))} />
       <ProductBar slug="youscroll" current="teleparty-alternative" />
       <main id="main-content" className="ys-page ys-pricing-page">
         <header className="ys-pricing-hero ys-pricing-wrap">
@@ -195,7 +197,7 @@ export default function TelepartyAlternativePage() {
           </div>
           <ol className="ys-pricing-steps">
             <li><span>01</span><div><h3>Add YouScroll and sign in</h3><p>Install it from the Chrome Web Store, open the extension popup and choose Continue with Google. Your {trialDays}-day Pro trial starts then, with no card.</p></div></li>
-            <li><span>02</span><div><h3>Open a title and start a party</h3><p>Play something on {serviceList}, then open Social, go to Rooms and choose Start a party.</p></div></li>
+            <li><span>02</span><div><h3>Open a title and start a party</h3><p>Play something on {joinNames(services, "or")}, then open Social, go to Rooms and choose Start a party.</p></div></li>
             <li><span>03</span><div><h3>Invite your crew</h3><p>Copy the code or link from the Invite tab. Friends join with their own free account and their own access to the service.</p></div></li>
           </ol>
         </section>

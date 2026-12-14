@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { ProductBar } from "@/components/product-ui";
 import { YouScrollBillingPrice } from "@/components/youscroll-pricing";
 import { productEmail } from "@/lib/content";
-import { productMetadata } from "@/lib/seo";
+import { StructuredData } from "@/components/structured-data";
+import { productMetadata, productPageStructuredData } from "@/lib/seo";
 import { youScrollMarketing as marketing } from "@/lib/youscroll-marketing";
 import { serviceSlugFor } from "@/lib/youscroll-services";
 import { productHref } from "@/lib/site-urls";
@@ -33,7 +34,7 @@ const faqs = [
   {
     question: "What can I use right now?",
     answer: release.socialAvailable
-      ? `The free YouTube tools, solo Play and watch parties are available in YouScroll. Solo Play is free on every supported service. Sign in with Google to host up to ${capacity.free} people on any of them or join friends. Pro adds rooms of ${capacity.pro} and voice; your plan controls show the trial and upgrade options available to your account.`
+      ? `The free YouTube tools, solo Play and watch parties are available in YouScroll. Solo Play is free on every supported service. Sign in with Google to host up to ${capacity.free} people on any of them or join friends. Pro adds rooms of ${capacity.pro} and voice. The plan controls in YouScroll show the trial and upgrade options for your account.`
       : "The Chrome Web Store version has the free YouTube tools: independent Comments and Up Next, local Doodle, GIFs, Throw, Faces and Picture-in-Picture. The watch-party plans shown here are a preview. They are not available in that store version yet.",
   },
   {
@@ -83,6 +84,7 @@ function RoomFriends({ count }: { count: number }) {
 export default function PricingPage() {
   return (
     <>
+      <StructuredData data={productPageStructuredData("youscroll", "pricing", "Pricing", String(metadata.description))} />
       <ProductBar slug="youscroll" current="pricing" />
       <main id="main-content" className="ys-page ys-pricing-page">
         <header className="ys-pricing-hero ys-pricing-wrap">
