@@ -11,6 +11,8 @@ import { DocIntro, DocSection, ProductBar, Toc } from "@/components/product-ui";
 // 6 December 2026: Pro went on sale, so the paid-plans line no longer says it is coming.
 // 9 December 2026: browser-neutral wording, and both stores named, for the Microsoft
 // Edge Add-ons listing (YouScroll repository docs/public-docs/PRIVACY.md, 9 December 2026).
+// 28 December 2026: Rooms lists every service, and a Join there names where it goes
+// (same file, 28 December 2026).
 export const metadata: Metadata = productMetadata(
   "youscroll",
   "privacy",
@@ -59,7 +61,7 @@ export default function PrivacyPage() {
           <dl className="pp-meta">
             <div>
               <dt>Last updated</dt>
-              <dd>9 December 2026</dd>
+              <dd>28 December 2026</dd>
             </div>
             <div>
               <dt>Version</dt>
@@ -127,7 +129,7 @@ export default function PrivacyPage() {
             <DocSection id="streaming-sites" index={n("streaming-sites")} title={title("streaming-sites")}>
               <p>Live builds also run on <code>www.netflix.com</code>, <code>www.primevideo.com</code>, <code>www.hotstar.com</code> and <code>www.crunchyroll.com</code>. Social and ✦ Play float over every page, and only Play&#x27;s drawing layer docks inside the active player. The popup lets you disable each site or turn off Social or Play separately. Turning Social off leaves that tab&#x27;s party and call. Solo Play uses local artwork and reads no plan or account. In a party, everyone can use the Play tools the owner left enabled. A disabled site has neither widget and makes no Social requests. A small Netflix page script still loads to answer playback commands from the extension.</p>
               <p>The extension reads the page address and active media element to identify a playable title and its playback state. On Prime Video it checks the active player&#x27;s title identifier or matches its displayed episode and running time to the episode list already on the page. The episode name and running time stay on your device. If it cannot identify the title, chat and voice remain available and playback synchronization is suspended. Doodles, packaged GIFs, reactions and throws draw over the player without capturing video pixels. The streaming widgets have no face tracking or custom file imports. The Social account and presence requests described above can occur while browsing. Solo viewing history and local artwork are never sent to YouScroll.</p>
-              <p>A party stays on the site it started on. If you are elsewhere, you are told where it is and offered a button; you are never moved to another site without choosing to. Owners can list parties for identified streaming titles in public Rooms. Netflix, Prime Video, JioHotstar and Crunchyroll are not affiliated with YouScroll and have their own privacy policies.</p>
+              <p>A party stays on the site it started on. If you are elsewhere, you are told where it is and offered a button; you are never moved to another site without choosing to. In Rooms, joining a party on another service is a button that names it, such as <strong>Join on Netflix</strong>, and that click also takes you there. Owners can list parties for identified streaming titles in public Rooms. Netflix, Prime Video, JioHotstar and Crunchyroll are not affiliated with YouScroll and have their own privacy policies.</p>
             </DocSection>
 
             <DocSection id="voice-calls" index={n("voice-calls")} title={title("voice-calls")}>
@@ -142,7 +144,7 @@ export default function PrivacyPage() {
             </DocSection>
 
             <DocSection id="public-rooms" index={n("public-rooms")} title={title("public-rooms")}>
-              <p>Hosts explicitly choose whether to list a party publicly. Signed-in users can browse its host name, the party&#x27;s name if its owner set one, current video ID, size and coarse proximity tier, and can report a listed room&#x27;s host. Approximate location supplied by the network edge orders rooms. The application does not store an address or location history. The viewer may see their own coarse location. On YouTube pages, visible YouTube room cards can fetch a title from YouTube oEmbed and a thumbnail from YouTube&#x27;s image service. These requests reveal the listed YouTube video ID to those services. Titles stay in a bounded in-memory cache. Streaming room IDs are never sent to YouTube. On Netflix, Prime Video, JioHotstar and Crunchyroll all room cards use service labels and packaged artwork. Rooms lists only the service you are on. That service name goes with the request, and the backend neither stores nor logs it.</p>
+              <p>Hosts explicitly choose whether to list a party publicly. Signed-in users can browse its host name, the party&#x27;s name if its owner set one, current video ID, size and coarse proximity tier, and can report a listed room&#x27;s host. Approximate location supplied by the network edge orders rooms. The application does not store an address or location history. The viewer may see their own coarse location. On YouTube pages, visible YouTube room cards can fetch a title from YouTube oEmbed and a thumbnail from YouTube&#x27;s image service. These requests reveal the listed YouTube video ID to those services. Titles stay in a bounded in-memory cache. Streaming room IDs are never sent to YouTube. On Netflix, Prime Video, JioHotstar and Crunchyroll all room cards use service labels and packaged artwork. Rooms lists the parties open on every service, starting with the one you are on. Services you switched off in the popup are left out; that choice stays in your browser. A video ID from another service is never written into the page you are on.</p>
             </DocSection>
 
             <DocSection id="shared-party-effects" index={n("shared-party-effects")} title={title("shared-party-effects")}>

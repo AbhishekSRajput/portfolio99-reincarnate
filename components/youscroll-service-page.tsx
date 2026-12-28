@@ -58,7 +58,7 @@ export function YouScrollServicePage({ id }: { id: YouScrollServiceId }) {
         }]),
     {
       question: "What if my friends are on a different service?",
-      answer: "Each party runs on one service. When a party is on another service, YouScroll offers Open, which takes you there to watch with your own access.",
+      answer: "Each party runs on one service, and you watch with your own access to it. Rooms lists open parties on all five: choose Join on Netflix, for example, and YouScroll takes you there. If you join with a code or link instead, it offers Open, which does the same.",
     },
   ];
 
