@@ -718,7 +718,7 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
       facts: [
         { value: "1", label: "Site for the local preview", detail: "YouTube comments and local Play tools" },
         { value: "4", label: "Playground tools", detail: "Doodle, GIFs, Throw and Faces, over the video" },
-        { value: "83", label: "Built-in reaction GIFs", detail: "Under All, your most used first, and in nine mood tabs" },
+        { value: "90", label: "Built-in reaction GIFs", detail: "Under All, your most used first, and in nine mood tabs" },
         { value: "0", label: "Social connections in preview", detail: "Live Social has separate account, party and voice data flows", accent: true },
       ],
     },
@@ -765,11 +765,11 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
           id: "gifs",
           icon: "image",
           kicker: "Video playground · GIFs",
-          title: "83 GIFs. Original quality.",
+          title: "90 GIFs. Original quality.",
           tagline: "Your favorites first.",
           description:
-            "Pick from 83 included reaction GIFs under All, with your most used first, or in Happy, Laugh, Love, Hype, Sad, Angry, Scared, Confused and Reactions tabs, then drag and resize them over the video. Up to four play together at their original resolution and timing. The pick count behind All stays in this browser; there is no GIF import or upload.",
-          points: ["83 included reaction GIFs", "Your most used first, under All", "Counted in this browser, never uploaded"],
+            "Pick from 90 included reaction GIFs under All, with your most used first, or in Happy, Laugh, Love, Hype, Sad, Angry, Scared, Confused and Reactions tabs, then drag and resize them over the video. Up to four play together at their original resolution and timing. The pick count behind All stays in this browser; there is no GIF import or upload.",
+          points: ["90 included reaction GIFs", "Your most used first, under All", "Counted in this browser, never uploaded"],
           // The supplied store-gifs.png shows the removed import and Saved GIFs shelf, so this chapter stays text-only.
         },
         {
@@ -901,7 +901,7 @@ export const productGuides: Record<"pixelghost" | "youscroll", ProductGuide> = {
         ledeStrong: "Each of these looks like it stopped working.",
         items: [
           { icon: "panel", title: "My comments panel is missing", text: "Open a regular YouTube watch page, leave theater or fullscreen, and widen the window to at least 1025 pixels. Live chat and videos with comments disabled don’t have the comments panel. Mixes and playlists should still work. If none apply, reload the page." },
-          { icon: "browser", title: "I can’t find Social or Play", text: "Open the extension popup and check the site and widget toggles. If Features › Side panel is on, Social and Play open in Chrome’s side panel instead of the floating bar: choose Open side panel in the popup. In a live build the floating bar fades after 2.5 seconds over a playing title or in fullscreen; move the pointer to bring it back. Solo Play is free on every supported service. Free accounts can also host four people or join a friend’s party on any supported service." },
+          { icon: "browser", title: "I can’t find Social or Play", text: "Open the extension popup and check the site and widget toggles. While YouScroll’s side panel is open, Social and Play are in it and the floating bar is hidden; close the panel to bring the bar back. You can switch the panel off under Features › Side panel. In a live build the floating bar fades after 2.5 seconds over a playing title or in fullscreen; move the pointer to bring it back. Solo Play is free on every supported service. Free accounts can also host four people or join a friend’s party on any supported service." },
           { icon: "pip", title: "The party isn’t following the video", text: "Check that you’re watching on the party’s service and have access to the title. Choose Open to follow a party on another service. Prime Video and JioHotstar need a verified title for playback sync; when a title can’t be identified, chat and enabled voice can still work." },
           { icon: "terminal", title: "Something keeps going wrong", text: "Note the affected feature, service and visible error, then reload and try again. If the YouTube panel is missing on a regular watch page, open F12 → Console and look for a [YouScroll] line. Share only that relevant line, with private details removed." },
         ],
