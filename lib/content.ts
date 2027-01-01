@@ -34,6 +34,7 @@ export const projects = [
     visualCaption: "THE DETAILS MAKE THE DIFFERENCE.",
     storeUrl:
       "https://chromewebstore.google.com/detail/mepnnfhnajemjfmokolghpdmljeakkfg?utm_source=portfolio",
+    edgeStoreUrl: null,
     sourceUrl: null,
     features: [
       {
@@ -67,6 +68,7 @@ export const projects = [
     visualCaption: "WATCH. CHAT. PLAY TOGETHER.",
     storeUrl:
       youScrollMarketing.installUrl,
+    edgeStoreUrl: youScrollMarketing.edgeInstallUrl,
     sourceUrl: null,
     features: [
       {
