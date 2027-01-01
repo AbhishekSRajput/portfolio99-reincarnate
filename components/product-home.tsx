@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { ProductLink } from "./product-link";
 import type { CSSProperties, ReactNode } from "react";
-import type { Headline as HeadlineLines, ProductChapter, ProductGuide } from "@/lib/content";
+import type { Headline as HeadlineLines, ProductChapter, ProductGuide, projects } from "@/lib/content";
 import { Arrow } from "./icons";
 import { ProductIcon } from "./product-icons";
-import { ActionLink, Eyebrow, Headline, KeyLine, Keys, pad } from "./product-ui";
+import { ActionLink, Eyebrow, Headline, KeyLine, Keys, pad, StoreLinks } from "./product-ui";
 
 // Sections of the shared product home template. Server Components only.
 
@@ -46,16 +46,14 @@ export function SectionHead({
 /**
  * The product home's opening. A `visual` (the PixelGhost mascot) takes the
  * artwork frame in place of the supplied image, with its own caption; the
- * section is a mood scope, so it can answer "Add to Chrome" (mascot.css).
+ * section is a mood scope, so it can answer either store link (mascot.css).
  */
 export function ProductHero({
-  name,
-  storeUrl,
+  product,
   hero,
   visual,
 }: {
-  name: string;
-  storeUrl: string;
+  product: (typeof projects)[number];
   hero: ProductGuide["hero"];
   visual?: { node: ReactNode; caption: string; credit: string };
 }) {
@@ -75,7 +73,7 @@ export function ProductHero({
         </div>
         <div className="pp-hero-main">
           <div className="pp-hero-copy">
-            <Eyebrow index={`${name} /`}>{hero.eyebrow}</Eyebrow>
+            <Eyebrow index={`${product.name} /`}>{hero.eyebrow}</Eyebrow>
             <h1 id="product-title" className="pp-hero-title">
               <Headline lines={hero.title} />
             </h1>
@@ -84,9 +82,9 @@ export function ProductHero({
                 <strong>{hero.lead}</strong> {hero.body}
               </p>
               <div className="pp-actions">
-                <ActionLink href={storeUrl} variant="accent" className="pp-mood-happy">
+                <StoreLinks product={product} className="pp-mood-happy">
                   Add to Chrome — free
-                </ActionLink>
+                </StoreLinks>
                 <ActionLink href={hero.secondary.href} variant="ghost">
                   {hero.secondary.label}
                 </ActionLink>
