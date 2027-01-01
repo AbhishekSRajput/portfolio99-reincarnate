@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProductBar } from "@/components/product-ui";
+import { YouScrollEdgeLink } from "@/components/youscroll-edge-link";
 import { YouScrollBillingPrice } from "@/components/youscroll-pricing";
 import { productEmail } from "@/lib/content";
 import { StructuredData } from "@/components/structured-data";
@@ -108,6 +109,7 @@ export default function PricingPage() {
               <p className="ys-price-description">Your everyday tools. Your small crew.</p>
               <div className="ys-price-free-cost"><p className="ys-price-amount"><span>$0</span><span className="ys-price-period">/ forever</span></p><p className="ys-price-equivalent">No card needed for Free.</p></div>
               <a className="ys-price-button ys-price-button-free" href={marketing.installUrl} target="_blank" rel="noreferrer">Add to Chrome <span aria-hidden="true">↗</span></a>
+              <YouScrollEdgeLink />
               <ul className="ys-price-features"><li>Comments and Up Next on YouTube</li><li>{release.socialAvailable ? "Solo Play on all supported services" : "Local Doodle, GIFs, Throw and Faces"}</li><li>Faces and Picture-in-Picture on YouTube</li></ul>
               <div className="ys-price-social-features">
                 <p>{release.socialAvailable ? "Plus, when you sign in" : "Coming with watch parties"}</p>
@@ -159,6 +161,7 @@ export default function PricingPage() {
             <h2 id="ys-start-title">{release.socialAvailable ? "Try Pro on your terms." : "A trial worth waiting for."}</h2>
             <p>{release.socialAvailable ? "You choose when your trial begins." : "When live watch parties arrive, you’ll choose when your trial begins."} Installing, hosting a Free room or joining a friend never starts the clock.</p>
             <a className="ys-price-button ys-price-button-free" href={marketing.installUrl} target="_blank" rel="noreferrer">Get YouScroll for Chrome <span aria-hidden="true">↗</span></a>
+            <YouScrollEdgeLink />
           </div>
           <ol className="ys-pricing-steps">
             <li><span>01</span><div><h3>Make yourself at home</h3><p>{release.socialAvailable ? "Install YouScroll and enjoy free solo Play on every supported service, plus the YouTube tools." : "Install YouScroll and enjoy the free YouTube tools."}</p></div></li>

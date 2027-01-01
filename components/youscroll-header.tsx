@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ProductLink } from "./product-link";
 import { ThemeToggle } from "./site-shell";
+import { YouScrollEdgeLink } from "./youscroll-edge-link";
 import { youScrollMarketing as marketing } from "@/lib/youscroll-marketing";
 
 export function YouScrollHeader({ current }: { current: string }) {
@@ -20,6 +21,7 @@ export function YouScrollHeader({ current }: { current: string }) {
         </nav>
         <div className="ys-header-actions">
           <ThemeToggle isHome={false} />
+          <YouScrollEdgeLink inHeader />
           <a className="ys-button ys-button-small" href={marketing.installUrl} target="_blank" rel="noreferrer">Add to Chrome <span aria-hidden="true">↗</span></a>
         </div>
       </div>

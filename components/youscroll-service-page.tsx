@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProductBar } from "@/components/product-ui";
+import { YouScrollEdgeLink } from "@/components/youscroll-edge-link";
 import { productEmail } from "@/lib/content";
 import { StructuredData } from "@/components/structured-data";
 import { productMetadata, productPageStructuredData } from "@/lib/seo";
@@ -76,6 +77,7 @@ export function YouScrollServicePage({ id }: { id: YouScrollServiceId }) {
           </div>
           <p className="ys-pricing-lead">{service.lead} Free for up to {capacity.free}, you included.</p>
           <a className="ys-price-button ys-price-button-free ys-compare-cta" href={marketing.installUrl} target="_blank" rel="noreferrer">Add YouScroll to Chrome, free <span aria-hidden="true">↗</span></a>
+          <YouScrollEdgeLink />
           <p className="ys-pricing-availability">{release.notice}</p>
         </header>
 
@@ -86,7 +88,7 @@ export function YouScrollServicePage({ id }: { id: YouScrollServiceId }) {
             <p>Your friends add YouScroll too, then join with your code or link.</p>
           </div>
           <ol className="ys-pricing-steps">
-            <li><span>01</span><div><h3>Add YouScroll and sign in</h3><p>Install it from the Chrome Web Store, open the extension popup and choose Continue with Google.</p></div></li>
+            <li><span>01</span><div><h3>Add YouScroll and sign in</h3><p>Install it from the Chrome Web Store or Microsoft Edge Add-ons, open the extension popup and choose Continue with Google.</p></div></li>
             <li><span>02</span><div><h3>Open {service.name} and start a party</h3><p>{service.open} Then open Social, go to Rooms and choose Start a party.</p></div></li>
             <li><span>03</span><div><h3>Invite your crew</h3><p>Copy the code or link from the Invite tab. Friends join with their own free account and their own access to {service.name}.</p></div></li>
           </ol>
