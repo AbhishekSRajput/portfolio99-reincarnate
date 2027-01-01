@@ -857,6 +857,12 @@
   flex-wrap: wrap;
   gap: 12px 22px;
 }
+/* Both stores stay together when the row wraps. */
+.home .card-stores {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 22px;
+}
 .home .card-visual {
   position: relative;
   min-width: 0;

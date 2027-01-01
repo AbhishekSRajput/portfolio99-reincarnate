@@ -200,14 +200,21 @@ export default function Home() {
                     </ul>
                   </div>
                   <div className="card-foot">
-                    <p className="mono card-tags">Chrome extension · {project.tags.join(" / ")}</p>
+                    <p className="mono card-tags">{project.edgeStoreUrl ? "Chrome & Edge" : "Chrome"} extension · {project.tags.join(" / ")}</p>
                     <div className="card-actions">
                       <ProductLink className="pill pill-accent" href={`/products/${project.slug}/`}>
                         Explore {project.name} <SwapArrow diagonal />
                       </ProductLink>
-                      <a className="tlink" href={project.storeUrl} target="_blank" rel="noreferrer">
-                        Chrome Web Store <SwapArrow diagonal />
-                      </a>
+                      <div className="card-stores">
+                        <a className="tlink" href={project.storeUrl} target="_blank" rel="noreferrer">
+                          Chrome Web Store <SwapArrow diagonal />
+                        </a>
+                        {project.edgeStoreUrl && (
+                          <a className="tlink" href={project.edgeStoreUrl} target="_blank" rel="noreferrer">
+                            Edge Add-ons <SwapArrow diagonal />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

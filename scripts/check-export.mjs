@@ -149,10 +149,8 @@ for (const [file, html] of documents) {
       label + ": checkout return must contain no links or navigation",
     );
   }
-  if (hostedProduct === "youscroll") {
-    const count = (store) => [...html.matchAll(youscrollInstallLinks[store])].length;
-    assert.equal(count("edge"), count("chrome"), `${label}: every Chrome install link needs a Microsoft Edge link beside it`);
-  }
+  const installLinks = (store) => [...html.matchAll(youscrollInstallLinks[store])].length;
+  assert.equal(installLinks("edge"), installLinks("chrome"), `${label}: every Chrome install link for YouScroll needs a Microsoft Edge link beside it`);
   // No document loads a third-party script. Paddle.js is added at runtime, and only
   // by the checkout pages' client island when it has a transaction to open.
   for (const [, src] of html.matchAll(/<script\b[^>]*?\bsrc="([^"]+)"/g)) {
