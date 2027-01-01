@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProductBar } from "@/components/product-ui";
+import { YouScrollEdgeLink } from "@/components/youscroll-edge-link";
 import { productEmail } from "@/lib/content";
 import { StructuredData } from "@/components/structured-data";
 import { productMetadata, productPageStructuredData } from "@/lib/seo";
@@ -153,6 +154,7 @@ export default function TelepartyAlternativePage() {
           </div>
           <p className="ys-pricing-lead">Looking for something other than Teleparty, formerly Netflix Party? YouScroll runs watch parties on {serviceList}, free for up to {capacity.free}.</p>
           <a className="ys-price-button ys-price-button-free ys-compare-cta" href={marketing.installUrl} target="_blank" rel="noreferrer">Add YouScroll to Chrome, free <span aria-hidden="true">↗</span></a>
+          <YouScrollEdgeLink />
           <p className="ys-pricing-availability">YouScroll is our product. Teleparty details come from Teleparty’s own pages, checked on {checkedOn}. Prices and services can change, so check there before you choose.</p>
         </header>
 
@@ -181,6 +183,7 @@ export default function TelepartyAlternativePage() {
             <h2 id="ys-picks-title">Which one is for your crew?</h2>
             <p>Both keep everyone on the same second. They differ in where they work, how big the room gets and what you can do together.</p>
             <a className="ys-price-button ys-price-button-free" href={marketing.installUrl} target="_blank" rel="noreferrer">Get YouScroll for Chrome <span aria-hidden="true">↗</span></a>
+            <YouScrollEdgeLink />
           </div>
           <ol className="ys-pricing-steps">
             {picks.map((pick, index) => (
@@ -196,7 +199,7 @@ export default function TelepartyAlternativePage() {
             <p>Nothing carries over from Teleparty, and nothing needs to. Your friends add YouScroll too, then join with your code or link.</p>
           </div>
           <ol className="ys-pricing-steps">
-            <li><span>01</span><div><h3>Add YouScroll and sign in</h3><p>Install it from the Chrome Web Store, open the extension popup and choose Continue with Google. Your {trialDays}-day Pro trial starts then, with no card.</p></div></li>
+            <li><span>01</span><div><h3>Add YouScroll and sign in</h3><p>Install it from the Chrome Web Store or Microsoft Edge Add-ons, open the extension popup and choose Continue with Google. Your {trialDays}-day Pro trial starts then, with no card.</p></div></li>
             <li><span>02</span><div><h3>Open a title and start a party</h3><p>Play something on {joinNames(services, "or")}, then open Social, go to Rooms and choose Start a party.</p></div></li>
             <li><span>03</span><div><h3>Invite your crew</h3><p>Copy the code or link from the Invite tab. Friends join with their own free account and their own access to the service.</p></div></li>
           </ol>

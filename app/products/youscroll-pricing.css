@@ -67,8 +67,12 @@
 .ys-price-button-free { background: var(--ys-pricing-cream); color: var(--ys-pricing-card-ink); }
 .ys-price-button-pro { background: #7547b7; color: #fff9f0; }
 .ys-price-button > span { font-size: 1.2rem; }
+.ys-pricing-page .ys-text-link { font-size: 0.8rem; }
+.ys-price-card > .ys-text-link { align-self: center; }
 .ys-price-trial { font-size: 0.72rem; text-align: center; padding: 11px 0 0; color: var(--ys-pricing-card-muted); }
 .ys-price-features { list-style: none; padding: 0; margin: 25px 0 0; display: grid; gap: 14px; }
+/* The Edge link takes the room of the Pro card's trial note, so both lists line up. */
+.ys-text-link + .ys-price-features { margin-top: 12px; }
 .ys-price-features li { position: relative; padding-left: 25px; font-size: 0.85rem; line-height: 1.5; }
 .ys-price-features li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #64408a; font-size: 0.88rem; font-weight: 700; }
 .ys-price-social-features { margin-top: 24px; padding-top: 20px; border-top: 1px dashed #bfafc9; }

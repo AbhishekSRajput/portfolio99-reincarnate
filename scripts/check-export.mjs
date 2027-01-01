@@ -36,6 +36,11 @@ for (const page of Object.values(checkoutPages)) noindexPages.add(`/products/you
 const robotsDisallow = {
   "youscroll.codecube99.com": ["/pay/", "/products/youscroll/pay/"],
 };
+// YouScroll is in two stores, so a page that links to one links to the other.
+const youscrollInstallLinks = {
+  chrome: /href="https:\/\/chromewebstore\.google\.com\/detail\/ajdjgkbpinaphnaonpamebhalgohphma[^"]*"/g,
+  edge: /href="https:\/\/microsoftedge\.microsoft\.com\/addons\/detail\/(?:[\w-]+\/)?homldimbnlgildjdekahkemoledikfhn"/g,
+};
 const firstPartyHosts = new Set([
   ...Object.values(productHosts).map(({ host }) => host),
   portfolioHost,
@@ -143,6 +148,10 @@ for (const [file, html] of documents) {
       /<(?:a|area|nav)\b|\brole="link"/i,
       label + ": checkout return must contain no links or navigation",
     );
+  }
+  if (hostedProduct === "youscroll") {
+    const count = (store) => [...html.matchAll(youscrollInstallLinks[store])].length;
+    assert.equal(count("edge"), count("chrome"), `${label}: every Chrome install link needs a Microsoft Edge link beside it`);
   }
   // No document loads a third-party script. Paddle.js is added at runtime, and only
   // by the checkout pages' client island when it has a transaction to open.

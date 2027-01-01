@@ -52,7 +52,10 @@ export interface YouScrollMarketing {
   prices: { monthly: number; yearly: number; annualSavingPercent: number };
   capacity: { free: number; pro: number };
   platforms: readonly { id: string; name: string }[];
+  /** The Chrome Web Store listing, which structured data gives as the install address. */
   installUrl: string;
+  /** The Microsoft Edge Add-ons listing, which gets the same package. The ID at the end finds it; the name before it can go out of date. */
+  edgeInstallUrl: string;
   links: { home: string; pricing: string; support: string; privacy: string; terms: string; refunds: string };
 }
 
@@ -79,6 +82,7 @@ export const youScrollMarketing: YouScrollMarketing = {
     { id: "crunchyroll", name: "Crunchyroll" },
   ],
   installUrl: "https://chromewebstore.google.com/detail/ajdjgkbpinaphnaonpamebhalgohphma?utm_source=portfolio",
+  edgeInstallUrl: "https://microsoftedge.microsoft.com/addons/detail/youscroll-watch-party-fo/homldimbnlgildjdekahkemoledikfhn",
   links: {
     home: productHref("youscroll"),
     pricing: pricingUrl,

@@ -7,7 +7,7 @@ import { productHref } from "@/lib/site-urls";
 // identifies an installation; feedback opens the visitor's own email app.
 export const metadata: Metadata = pageMetadata({
   title: "Thanks for hanging out — YouScroll",
-  description: "YouScroll has been removed. Leave optional feedback, get account help, or find your way back to the Chrome Web Store.",
+  description: "YouScroll has been removed. Leave optional feedback, get account help, or add it back to Chrome or Microsoft Edge.",
   url: productHref("youscroll", "uninstall"),
   image: "youscroll",
   index: false,
