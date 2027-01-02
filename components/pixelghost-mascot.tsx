@@ -151,7 +151,7 @@ function Sparkles() {
   );
 }
 
-/** Closed, smiling eyes and an open grin: the joy every ghost shows for "Add to Chrome". */
+/** Closed, smiling eyes and an open grin: the joy every ghost shows for a store link. */
 function JoyFace() {
   return (
     <g className="pp-g-face pp-g-alt pp-g-happy">
@@ -256,7 +256,7 @@ export function SadGhost() {
 
 /**
  * The home hero's ghost: happy, waving hello, assembling from the pixels that
- * fly into its hem. "Add to Chrome" makes it hop for joy.
+ * fly into its hem. Either store link makes it hop for joy.
  */
 export function HappyGhost() {
   const p = "home";

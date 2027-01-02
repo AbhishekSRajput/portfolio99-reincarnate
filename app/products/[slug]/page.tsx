@@ -14,7 +14,7 @@ import {
   PaperBand,
   ProductHero,
 } from "@/components/product-home";
-import { ActionLink, Eyebrow, Headline, ProductBar } from "@/components/product-ui";
+import { ActionLink, Eyebrow, Headline, ProductBar, StoreLinks } from "@/components/product-ui";
 import { MascotGaze } from "@/components/mascot-gaze";
 import { HappyGhost } from "@/components/pixelghost-mascot";
 import { YouScrollHome } from "@/components/youscroll-home";
@@ -59,8 +59,7 @@ export default async function ProductPage({ params }: Props) {
       <ProductBar slug={product.slug} current="overview" />
       <main id="main-content" className={`pp pp-${product.slug}`}>
         <ProductHero
-          name={product.name}
-          storeUrl={product.storeUrl}
+          product={product}
           hero={guide.hero}
           visual={
             // PixelGhost's home shows its mascot, happy, in place of the store artwork.
@@ -87,7 +86,7 @@ export default async function ProductPage({ params }: Props) {
           <div className="section-wrap pp-cta-inner">
             <div className="pp-cta-top">
               <Eyebrow index="06 /">{guide.cta.eyebrow}</Eyebrow>
-              <p className="pp-eyebrow">Free on the Chrome Web Store</p>
+              <p className="pp-eyebrow">Free for Chrome & Microsoft Edge</p>
             </div>
             <h2 id="cta-title" className="pp-cta-title">
               <Headline lines={guide.cta.title} />
@@ -100,9 +99,7 @@ export default async function ProductPage({ params }: Props) {
                 </a>
               </p>
               <div className="pp-actions">
-                <ActionLink href={product.storeUrl} variant="accent">
-                  Add to Chrome
-                </ActionLink>
+                <StoreLinks product={product}>Add to Chrome</StoreLinks>
                 {guide.cta.secondary && (
                   <ActionLink href={guide.cta.secondary.href} variant="ghost">
                     {guide.cta.secondary.label}

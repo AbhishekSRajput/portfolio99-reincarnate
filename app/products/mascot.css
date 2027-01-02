@@ -229,8 +229,8 @@
 
 /* ---------- moods ----------
    The sad ghost's rest face, or the happy one's friendly face, gives way to
-   another while the visitor points at a hero button: "Tell us why" brings
-   hope, "Add it back" or "Add to Chrome" brings joy. */
+   another while the visitor points at a hero action: "Tell us why" brings
+   hope, either store link brings joy. */
 .pp-g-face {
   transition: opacity 0.35s ease;
 }

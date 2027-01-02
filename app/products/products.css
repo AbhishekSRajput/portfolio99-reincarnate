@@ -162,7 +162,18 @@
 .pp-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: 10px;
+}
+/* A Chrome button over its Edge link, as wide as the wider of the two. The gap
+   keeps the link's focus ring off the button. */
+.pp-stores {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pp-stores > .pp-pill {
+  justify-content: space-between;
 }
 .pp-pill {
   display: inline-flex;
@@ -380,6 +391,15 @@
   align-items: center;
   gap: 8px;
   margin-left: 10px;
+}
+.pp-bar-edge {
+  padding-inline: 8px;
+}
+/* Any narrower and the Edge link would push the bar onto a second row. */
+@media (max-width: 1319px) {
+  .pp-bar-edge {
+    display: none;
+  }
 }
 .pp-bar-id {
   display: flex;

@@ -34,7 +34,9 @@ export const projects = [
     visualCaption: "THE DETAILS MAKE THE DIFFERENCE.",
     storeUrl:
       "https://chromewebstore.google.com/detail/mepnnfhnajemjfmokolghpdmljeakkfg?utm_source=portfolio",
-    edgeStoreUrl: null,
+    // The ID at the end finds the listing. Another publisher's "PixelGhost" is on Edge too.
+    edgeStoreUrl:
+      "https://microsoftedge.microsoft.com/addons/detail/pixelghost-pixel-perfec/mghoikoajblehekgbmmggnigbnmmddlg",
     sourceUrl: null,
     features: [
       {

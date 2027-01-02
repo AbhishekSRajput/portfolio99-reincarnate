@@ -144,6 +144,38 @@ export function ActionLink({
   );
 }
 
+/**
+ * A product's Chrome install button, with the quieter Microsoft Edge link under
+ * it. Everyone is offered both stores: the export is static, so no page can know
+ * which browser opened it. `className` goes on both, so a mascot answers either.
+ */
+export function StoreLinks({
+  product,
+  children,
+  edgeLabel = "Get it for Microsoft Edge",
+  variant = "accent",
+  className,
+}: {
+  product: (typeof projects)[number];
+  children: ReactNode;
+  edgeLabel?: string;
+  variant?: "accent" | "ghost";
+  className?: string;
+}) {
+  return (
+    <span className="pp-stores">
+      <ActionLink href={product.storeUrl} variant={variant} className={className}>
+        {children}
+      </ActionLink>
+      {product.edgeStoreUrl && (
+        <ActionLink href={product.edgeStoreUrl} className={className}>
+          {edgeLabel}
+        </ActionLink>
+      )}
+    </span>
+  );
+}
+
 export function Eyebrow({
   index,
   children,
@@ -203,6 +235,11 @@ export function ProductBar({ slug, current }: { slug: ProductSlug; current: Prod
         ))}
         <span className="pp-bar-actions">
           <ThemeToggle isHome={false} />
+          {product.edgeStoreUrl && (
+            <ActionLink href={product.edgeStoreUrl} className="pp-bar-edge">
+              Get it for Edge
+            </ActionLink>
+          )}
           <ActionLink href={product.storeUrl} variant="accent" className="pp-pill-sm">
             Add to Chrome
           </ActionLink>

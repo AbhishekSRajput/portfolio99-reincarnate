@@ -8,7 +8,7 @@ import { SectionHead } from "@/components/product-home";
 import { ProductIcon } from "@/components/product-icons";
 import { MascotGaze } from "@/components/mascot-gaze";
 import { SadGhost } from "@/components/pixelghost-mascot";
-import { ActionLink, DocIntro, getProduct, ProductBar } from "@/components/product-ui";
+import { ActionLink, DocIntro, getProduct, ProductBar, StoreLinks } from "@/components/product-ui";
 
 // The browser opens this address when PixelGhost is removed (the extension's
 // `setUninstallURL`). The extension adds nothing to it, and the page reads
@@ -75,9 +75,9 @@ export default function UninstallPage() {
               <ActionLink href="#why" variant="accent" className="pp-mood-hope">
                 Tell us why
               </ActionLink>
-              <ActionLink href={product.storeUrl} variant="ghost" className="pp-mood-happy">
+              <StoreLinks product={product} edgeLabel="Add it back to Microsoft Edge" variant="ghost" className="pp-mood-happy">
                 Add it back to Chrome
-              </ActionLink>
+              </StoreLinks>
             </div>
           }
           visual={
@@ -166,9 +166,9 @@ export default function UninstallPage() {
               lede="Your old workspaces went with it, so you will start fresh:"
               ledeStrong="layers, projects and settings included."
               action={
-                <ActionLink href={product.storeUrl} variant="accent">
+                <StoreLinks product={product} edgeLabel="Add it back to Microsoft Edge">
                   Add it back to Chrome
-                </ActionLink>
+                </StoreLinks>
               }
             />
           </div>
